@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hora 心语信箱</title>
-<meta name="claude:search" content="An anonymous letterbox for students of a Christian school: they can share worries, raise concerns about classmates through a guided reflection, give suggestions and write thanks. Warm navy, brick-red and sky-blue design with an envelope illustration. Teachers read letters in a sheet and reply by a pickup code. Also called a suggestion box, counseling mailbox or 树洞.">
+<meta name="claude:search" content="A bilingual (Chinese/English) anonymous letterbox for students of a Christian school: they can share worries, raise concerns about classmates through a guided reflection, give suggestions and write thanks. Warm navy, brick-red and sky-blue design with an envelope illustration. Teachers read letters in a sheet and reply by a pickup code. Also called a suggestion box, counseling mailbox or 树洞.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -23,6 +23,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
 [hidden]{display:none!important}
+:root:lang(en) body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans SC",sans-serif}
+:root:lang(en) h1,:root:lang(en) h2,:root:lang(en) h3,:root:lang(en) .sc,:root:lang(en) .verse b,:root:lang(en) .top b{font-family:Georgia,"Times New Roman","Noto Serif SC",serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -38,9 +40,10 @@ button,input,textarea,select{font:inherit;color:inherit}
 </style>
 <header class="top">
   <img id="crestS" alt="Hora 校徽">
-  <b>Hora 心语信箱</b>
+  <b id="brand">Hora 心语信箱</b>
   <span class="sp"></span>
-  <button class="tlink" id="toReply" type="button">查看回信</button>
+  <button class="tlink" id="toReply" type="button" data-en="Read a reply">查看回信</button>
+  <button class="tlink" id="langBtn" type="button" lang="en" aria-label="Switch language">EN</button>
 </header>
 
 <!-- HOME -->
@@ -69,9 +72,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 <main id="home" class="wrap">
   <section class="hero">
     <div>
-      <h1>有话，可以慢慢说<span class="en" style="font-size:15px;margin-top:8px">A quiet place to say what's on your heart</span></h1>
-      <p>这里没有人看着你，也没有同学会知道。你的困惑、担心、建议和感谢，都可以写下来，只寄给老师。</p>
-      <div class="promise"><span>不用登录</span><span>不需要写名字</span><span>不记录你是谁</span><span>只有老师能读</span></div>
+      <h1 data-en="Say it slowly. Someone is listening.">有话，可以慢慢说</h1>
+      <p data-en="No one is watching here, and no classmate will know. Your questions, worries, ideas and thanks can all be written down and sent only to teachers.">这里没有人看着你，也没有同学会知道。你的困惑、担心、建议和感谢，都可以写下来，只寄给老师。</p>
+      <div class="promise"><span data-en="No login">不用登录</span><span data-en="No name needed">不需要写名字</span><span data-en="We don’t record who you are">不记录你是谁</span><span data-en="Only teachers read it">只有老师能读</span></div>
     </div>
     <div class="fig" aria-hidden="true">
       <svg viewBox="0 0 340 292">
@@ -104,28 +107,28 @@ button,input,textarea,select{font:inherit;color:inherit}
   <div class="doors">
     <button class="door" data-flow="heart" type="button">
       <svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--skysoft)"/><path d="M12 22c0-6 5-10 8-10s8 4 8 10c0 4-4 7-8 7-2 0-3 1-5 2l1-3c-2-1-4-3-4-6z" fill="none" stroke="var(--sky)" stroke-width="2.2" stroke-linejoin="round"/></svg>
-      <h3>我的心里话<span class="en">My worries</span></h3>
-      <p>学习、朋友、家里、信仰……心里的困惑和难过，说给老师听。</p>
+      <h3 data-en="What’s on my heart">我的心里话</h3>
+      <p data-en="Studies, friends, family, faith… tell a teacher what troubles you.">学习、朋友、家里、信仰……心里的困惑和难过，说给老师听。</p>
     </button>
     <button class="door peer" data-flow="peer" type="button">
       <svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--bricksoft)"/><circle cx="15" cy="16" r="4" fill="none" stroke="var(--brick)" stroke-width="2.2"/><circle cx="26" cy="16" r="4" fill="none" stroke="var(--brick)" stroke-width="2.2"/><path d="M8 29c1-4 4-6 7-6s5 1 6 3M19 29c1-4 4-6 7-6s6 2 7 6" fill="none" stroke="var(--brick)" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <h3>关于同学的事<span class="en">About a classmate</span></h3>
-      <p>看到或听到让你担心的事？我们先一起想一想，再告诉老师。</p>
+      <h3 data-en="About a classmate">关于同学的事</h3>
+      <p data-en="Saw or heard something worrying? Let’s think it through first, then tell a teacher.">看到或听到让你担心的事？我们先一起想一想，再告诉老师。</p>
     </button>
     <button class="door" data-flow="idea" type="button">
       <svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--skysoft)"/><path d="M20 9a8 8 0 0 0-5 14c1 1 2 2 2 4h6c0-2 1-3 2-4a8 8 0 0 0-5-14zM17 31h6" fill="none" stroke="var(--sky)" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <h3>建议与意见<span class="en">Ideas &amp; suggestions</span></h3>
-      <p>课程、宿舍、饮食、活动……哪里可以变得更好？</p>
+      <h3 data-en="Ideas &amp; suggestions">建议与意见</h3>
+      <p data-en="Classes, dorm, food, activities… what could be better?">课程、宿舍、饮食、活动……哪里可以变得更好？</p>
     </button>
     <button class="door" data-flow="thanks" type="button">
       <svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--skysoft)"/><path d="M20 30s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z" fill="none" stroke="var(--brick)" stroke-width="2.2" stroke-linejoin="round"/></svg>
-      <h3>感恩的话<span class="en">Thanks</span></h3>
-      <p>想谢谢一位老师、同学，或是为一件事感恩。</p>
+      <h3 data-en="A word of thanks">感恩的话</h3>
+      <p data-en="Thank a teacher or classmate, or give thanks for something.">想谢谢一位老师、同学，或是为一件事感恩。</p>
     </button>
   </div>
 
-  <p class="verse"><b>“你们要将一切的忧虑卸给神，因为他顾念你们。”</b><br>彼得前书 5:7 ·《和合本》</p>
-  <p class="foot">如果有人正处在危险中，或你想伤害自己，请不要只写信——今天就当面告诉一位你信任的老师或父母。紧急情况请拨打 <b>112</b>。</p>
+  <p class="verse" data-en="<b>“Casting all your anxieties on him, because he cares for you.”</b><br>1 Peter 5:7 (ESV)"><b>“你们要将一切的忧虑卸给神，因为他顾念你们。”</b><br>彼得前书 5:7 ·《和合本》</p>
+  <p class="foot" data-en="If someone is in danger, or you want to hurt yourself, don’t only write a letter — tell a teacher or parent you trust, in person, today. In an emergency call <b>112</b>.">如果有人正处在危险中，或你想伤害自己，请不要只写信——今天就当面告诉一位你信任的老师或父母。紧急情况请拨打 <b>112</b>。</p>
 </main>
 
 <!-- FLOW -->
@@ -167,11 +170,11 @@ ul.tips li{margin:3px 0}
 .count{font-size:13px;color:var(--mute);text-align:right}
 </style>
 <main id="flow" class="wrap flow" hidden>
-  <button class="back" id="flowBack" type="button">← 回到信箱首页</button>
+  <button class="back" id="flowBack" type="button" data-en="← Back to the letterbox">← 回到信箱首页</button>
   <div class="prog" id="prog"></div>
   <div id="stepBox" class="step"></div>
   <p class="err" id="err" role="alert"></p>
-  <div class="nav"><button class="btn ghost" id="prev" type="button">上一步</button><button class="btn" id="next" type="button">下一步</button></div>
+  <div class="nav"><button class="btn ghost" id="prev" type="button" data-en="Back">上一步</button><button class="btn" id="next" type="button">下一步</button></div>
 </main>
 
 <!-- DONE -->
@@ -187,21 +190,21 @@ ul.tips li{margin:3px 0}
   <h2 id="doneTitle">信已经寄出了</h2>
   <p id="doneMsg"></p>
   <div id="codeWrap">
-    <p style="margin-bottom:0">这是你的<b>取信码</b>，请抄在本子上（这里不会替你保存）：</p>
+    <p style="margin-bottom:0" data-en="This is your <b>pickup code</b>. Copy it into your notebook — this page won’t keep it for you:">这是你的<b>取信码</b>，请抄在本子上（这里不会替你保存）：</p>
     <div class="code" id="codeOut"></div>
-    <p>过几天，可以点右上角“查看回信”，输入取信码，读老师写给你的回信。</p>
+    <p data-en="In a few days, tap “Read a reply” at the top and enter the code to read the teacher’s reply.">过几天，可以点右上角“查看回信”，输入取信码，读老师写给你的回信。</p>
   </div>
-  <div class="row"><button class="btn" id="copyCode" type="button">复制取信码</button><button class="btn ghost" id="homeBtn" type="button">回到首页</button></div>
+  <div class="row"><button class="btn" id="copyCode" type="button" data-en="Copy code">复制取信码</button><button class="btn ghost" id="homeBtn" type="button" data-en="Back to home">回到首页</button></div>
 </main>
 
 <!-- REPLY LOOKUP -->
 <main id="reply" class="wrap flow" hidden>
-  <button class="back" data-home type="button">← 回到信箱首页</button>
+  <button class="back" data-home type="button" data-en="← Back to the letterbox">← 回到信箱首页</button>
   <div class="step">
-    <h2>读老师的回信<span class="en">Read a teacher's reply</span></h2>
-    <p class="lead">输入你寄信时得到的取信码。</p>
-    <input type="text" id="codeIn" maxlength="9" placeholder="例如 K7P-2QM" autocomplete="off" style="max-width:280px;font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase">
-    <div class="nav" style="justify-content:flex-start"><button class="btn" id="lookBtn" type="button">打开</button></div>
+    <h2 data-en="Read a teacher’s reply">读老师的回信</h2>
+    <p class="lead" data-en="Enter the pickup code you got when you sent your letter.">输入你寄信时得到的取信码。</p>
+    <input type="text" id="codeIn" maxlength="9" placeholder="例如 K7P-2QM" data-en-ph="e.g. K7P-2QM" autocomplete="off" style="max-width:280px;font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase">
+    <div class="nav" style="justify-content:flex-start"><button class="btn" id="lookBtn" type="button" data-en="Open">打开</button></div>
     <div id="replyOut"></div>
   </div>
 </main>
@@ -232,62 +235,77 @@ $('#homeBtn').onclick=()=>show('home');
 $('#toReply').onclick=()=>{$('#replyOut').innerHTML='';show('reply')};
 
 /* ---------- flows ---------- */
-const chips=(g,opts,multi)=>`<div class="chips" data-g="${g}" data-multi="${multi?1:0}">${opts.map(o=>`<button type="button" class="chip" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
-const sv=(text,ref)=>`<div><p class="sc">“${text}”</p><span class="ref">${ref} ·《和合本》</span></div>`;
-const SAFE=`<div class="note brick">如果你想伤害自己，或者有人正在伤害你、让你害怕，请不要只写在这里——<b>今天就当面告诉一位你信任的老师或父母</b>。紧急情况请拨打 <b>112</b>。</div>`;
+/* ---------- language ---------- */
+let lang='zh';try{if(localStorage.getItem('hora-lang')==='en')lang='en'}catch(e){}
+const L=(z,e)=>lang==='en'?e:z;
+document.querySelectorAll('[data-en]').forEach(el=>el.dataset.zh=el.innerHTML);
+document.querySelectorAll('[data-en-ph]').forEach(el=>el.dataset.zhPh=el.placeholder);
+function applyLang(){
+  document.documentElement.lang=lang==='en'?'en':'zh-CN';
+  document.querySelectorAll('[data-en]').forEach(el=>el.innerHTML=lang==='en'?el.dataset.en:el.dataset.zh);
+  document.querySelectorAll('[data-en-ph]').forEach(el=>el.placeholder=lang==='en'?el.dataset.enPh:el.dataset.zhPh);
+  const b=$('#langBtn');b.textContent=lang==='en'?'中文':'EN';b.lang=lang==='en'?'zh-CN':'en';
+  document.title=L('Hora 心语信箱','Hora Heart Letterbox');
+  $('#brand').textContent=L('Hora 心语信箱','Hora Letterbox');
+}
+const EN={};
+const chips=(g,opts,multi)=>`<div class="chips" data-g="${g}" data-multi="${multi?1:0}">${opts.map(([z,e])=>{EN[z]=e;return `<button type="button" class="chip" aria-pressed="false" data-v="${esc(z)}">${esc(L(z,e))}</button>`}).join('')}</div>`;
+const sv=(z,e,rz,re)=>`<div><p class="sc">“${L(z,e)}”</p><span class="ref">${L(rz+' ·《和合本》',re+' (ESV)')}</span></div>`;
+const SAFE=()=>`<div class="note brick">${L('如果你想伤害自己，或者有人正在伤害你、让你害怕，请不要只写在这里——<b>今天就当面告诉一位你信任的老师或父母</b>。紧急情况请拨打 <b>112</b>。','If you want to hurt yourself, or someone is hurting or frightening you, please don’t only write it here — <b>tell a teacher or parent you trust, in person, today</b>. In an emergency call <b>112</b>.')}</div>`;
+const MULTI=()=>L('（可多选）','(choose any)');
 
 const FLOWS={
 heart:[
- {render:()=>`<h2>你现在心里怎么样？</h2><p class="lead">不用想得很清楚，选最接近的就好。</p>
-  <p class="q">此刻的心情</p>${chips('mood',['平静','难过','焦虑','生气','孤单','累了','说不清'],false)}
-  <p class="q">和什么有关？<small>（可多选）</small></p>${chips('topics',['学习','朋友','家里','老师','信仰','自己的身体或情绪','宿舍生活','其他'],true)}${SAFE}`,
-  check:d=>d.mood?'' :'选一个最接近的心情吧。'},
- {render:()=>`<h2>慢慢写下来</h2><p class="lead">不用担心写得好不好，也不用写名字。老师会认真读。</p>
-  <textarea id="body" maxlength="3000" placeholder="最近让我困惑/难过的是……"></textarea><div class="count" id="cnt"></div>
-  <p class="q">你希望怎样的回应？<small>（可多选）</small></p>${chips('want',['只是想说出来','希望老师回信','希望老师为我祷告','希望有老师找我谈谈'],true)}
-  <div id="nameBox" hidden><p class="q">如果希望老师找你，可以留下名字或班级 <small>（自愿；不留也可以，老师会通过回信和你联系）</small></p><input type="text" id="name" maxlength="40"></div>`,
-  check:d=>d.body&&d.body.length>=4?'':'再多写几个字吧。'}
+ {render:()=>`<h2>${L('你现在心里怎么样？','How is your heart right now?')}</h2><p class="lead">${L('不用想得很清楚，选最接近的就好。','You don’t need to be sure. Pick the closest one.')}</p>
+  <p class="q">${L('此刻的心情','How I feel')}</p>${chips('mood',[['平静','Calm'],['难过','Sad'],['焦虑','Anxious'],['生气','Angry'],['孤单','Lonely'],['累了','Tired'],['说不清','Not sure']],false)}
+  <p class="q">${L('和什么有关？','What is it about?')}<small>${MULTI()}</small></p>${chips('topics',[['学习','Studies'],['朋友','Friends'],['家里','Family'],['老师','Teachers'],['信仰','Faith'],['自己的身体或情绪','My body or feelings'],['宿舍生活','Dorm life'],['其他','Other']],true)}${SAFE()}`,
+  check:d=>d.mood?'':L('选一个最接近的心情吧。','Pick the feeling that fits best.')},
+ {render:()=>`<h2>${L('慢慢写下来','Write it down, slowly')}</h2><p class="lead">${L('不用担心写得好不好，也不用写名字。老师会认真读。','Don’t worry about writing well, and you don’t need your name. A teacher will read it carefully.')}</p>
+  <textarea id="body" maxlength="3000" placeholder="${L('最近让我困惑/难过的是……','Lately I’ve been troubled by…')}"></textarea><div class="count" id="cnt"></div>
+  <p class="q">${L('你希望怎样的回应？','What would you like?')}<small>${MULTI()}</small></p>${chips('want',[['只是想说出来','Just to say it'],['希望老师回信','A reply from a teacher'],['希望老师为我祷告','A teacher to pray for me'],['希望有老师找我谈谈','A teacher to talk with me']],true)}
+  <div id="nameBox" hidden><p class="q">${L('如果希望老师找你，可以留下名字或班级','If you want a teacher to find you, you may leave your name or class')} <small>${L('（自愿；不留也可以，老师会通过回信和你联系）','(optional — if you don’t, the teacher will answer through a reply)')}</small></p><input type="text" id="name" maxlength="40"></div>`,
+  check:d=>d.body&&d.body.length>=4?'':L('再多写几个字吧。','Please write a little more.')}
 ],
 peer:[
- {render:()=>`<h2>先停一下，安静片刻</h2><p class="lead">这不是一个“告状箱”。你愿意说出来，说明你在乎——在乎被伤害的人，也在乎犯错的人。在写之前，请先读一读这几句话，为这件事和这位同学安静祷告一下。</p>
-  <div class="verses">${sv('污秽的言语，一句不可出口，只要随事说造就人的好话，叫听见的人得益处。','以弗所书 4:29')}${sv('火缺了柴就必熄灭；无人传舌，争竞便止息。','箴言 26:20')}${sv('各人不要单顾自己的事，也要顾别人的事。','腓立比书 2:4')}</div>`,
-  btn:'我准备好了',check:()=>''},
- {render:()=>`<h2>发生了什么事？</h2><p class="lead">先选一个大概的类型。</p>${chips('what',['伤人的话、脏话','欺负、嘲笑或排挤','可能有危险（伤害自己或别人）','违反校规','其他'],true)}<div id="danger"></div>`,
-  check:d=>d.what&&d.what.length?'':'选一个最接近的类型。'},
- {render:()=>`<h2>看一看自己的心</h2><p class="lead">诚实地问自己：我说出这件事，是希望怎样？没有标准答案，老师也会读到你的这份心。</p>
-  <p class="q">我希望……<small>（可多选）</small></p>${chips('motive',['他/她能改正、变得更好','保护被伤害的同学','我自己受到了影响，需要帮助','班里的风气能变好','我很生气，想让他/她受惩罚','我也说不清'],true)}<div id="motNote"></div>`,
-  check:d=>d.motive&&d.motive.length?'':'选一个最接近你心意的。'},
- {render:()=>`<h2>这件事，你告诉过谁？</h2><p class="lead">这一步很重要。</p>
-  ${chips('told',['还没有告诉任何同学','告诉了被说、被伤害的那位同学','告诉了其他同学','我已经当面和犯错的同学谈过'],true)}
-  <div class="note sky"><b>为什么不要把伤人的话转告给被说的同学？</b><br>那些话原本只伤到说话的人自己。一旦转告，它就进到了另一颗心里：对方会害怕、不安，却不知道该怎么办，也没有人保护他。<br><br><b>直接告诉老师</b>，老师既能保护被说的同学，也能帮助说错话的同学悔改。这才是真正为两个人好。</div><div id="toldNote"></div>`,
-  check:d=>d.told&&d.told.length?'':'选一个吧，诚实就好。'},
- {render:()=>`<h2>把事情写清楚</h2>
-  <div class="note sky">写的时候请记得：<ul class="tips"><li>只写你<b>亲眼看到、亲耳听到</b>的，不写“听别人说”</li><li>不夸大，不猜测别人的动机</li><li>不用把脏话原样写出来，写“说了侮辱人的话”就可以</li></ul></div>
-  <p class="q">涉及哪位同学？<small>（老师需要知道才能帮助；可写名字或年级）</small></p><input type="text" id="who" maxlength="80">
-  <p class="q">大概的时间、地点</p><input type="text" id="when" maxlength="80" placeholder="例如：周一午饭后，宿舍">
-  <p class="q">发生了什么</p><textarea id="body" maxlength="3000"></textarea><div class="count" id="cnt"></div>`,
-  check:d=>d.body&&d.body.length>=4?'':'请把事情简单写下来。'},
- {render:()=>`<h2>寄出之前</h2><p class="lead">请诚实地勾选下面三句话。</p>
-  <label class="check"><input type="checkbox" class="ck"><span>我写的是自己看到、听到的事实，没有夸大。</span></label>
-  <label class="check"><input type="checkbox" class="ck"><span>从现在起，我不再和其他同学传说这件事，把它交给老师。</span></label>
-  <label class="check"><input type="checkbox" class="ck"><span>我愿意为这位同学祷告，盼望他/她变好，而不是被羞辱。</span></label>
-  <div class="note sky">如果你有勇气，<b>当面告诉老师</b>永远是最好的方式。写信只是第一步。</div>`,
-  btn:'寄给老师',check:()=>[...document.querySelectorAll('.ck')].every(c=>c.checked)?'':'三句都勾选后才能寄出。'}
+ {render:()=>`<h2>${L('先停一下，安静片刻','First, stop and be still')}</h2><p class="lead">${L('这不是一个“告状箱”。你愿意说出来，说明你在乎——在乎被伤害的人，也在乎犯错的人。在写之前，请先读一读这几句话，为这件事和这位同学安静祷告一下。','This is not a box for telling on people. If you want to speak up, it shows you care — for the one who was hurt and for the one who did wrong. Before you write, read these words and quietly pray about this and about your classmate.')}</p>
+  <div class="verses">${sv('污秽的言语，一句不可出口，只要随事说造就人的好话，叫听见的人得益处。','Let no corrupting talk come out of your mouths, but only such as is good for building up, as fits the occasion, that it may give grace to those who hear.','以弗所书 4:29','Ephesians 4:29')}${sv('火缺了柴就必熄灭；无人传舌，争竞便止息。','For lack of wood the fire goes out, and where there is no whisperer, quarreling ceases.','箴言 26:20','Proverbs 26:20')}${sv('各人不要单顾自己的事，也要顾别人的事。','Let each of you look not only to his own interests, but also to the interests of others.','腓立比书 2:4','Philippians 2:4')}</div>`,
+  btn:()=>L('我准备好了','I’m ready'),check:()=>''},
+ {render:()=>`<h2>${L('发生了什么事？','What happened?')}</h2><p class="lead">${L('先选一个大概的类型。','Choose the closest kind.')}</p>${chips('what',[['伤人的话、脏话','Hurtful or dirty words'],['欺负、嘲笑或排挤','Bullying, mocking or leaving out'],['可能有危险（伤害自己或别人）','Possible danger (hurting self or others)'],['违反校规','Breaking school rules'],['其他','Other']],true)}<div id="danger"></div>`,
+  check:d=>d.what&&d.what.length?'':L('选一个最接近的类型。','Choose the closest kind.')},
+ {render:()=>`<h2>${L('看一看自己的心','Look at your own heart')}</h2><p class="lead">${L('诚实地问自己：我说出这件事，是希望怎样？没有标准答案，老师也会读到你的这份心。','Ask yourself honestly: what do I hope for by telling this? There is no right answer, and the teacher will read your heart too.')}</p>
+  <p class="q">${L('我希望……','I hope…')}<small>${MULTI()}</small></p>${chips('motive',[['他/她能改正、变得更好','he/she can change and grow'],['保护被伤害的同学','to protect the one who was hurt'],['我自己受到了影响，需要帮助','I was affected and need help'],['班里的风气能变好','our class can become a better place'],['我很生气，想让他/她受惩罚','I’m angry and want him/her punished'],['我也说不清','I’m not sure']],true)}<div id="motNote"></div>`,
+  check:d=>d.motive&&d.motive.length?'':L('选一个最接近你心意的。','Choose what is closest to your heart.')},
+ {render:()=>`<h2>${L('这件事，你告诉过谁？','Who have you told about this?')}</h2><p class="lead">${L('这一步很重要。','This step matters.')}</p>
+  ${chips('told',[['还没有告诉任何同学','No classmate yet'],['告诉了被说、被伤害的那位同学','The classmate who was talked about or hurt'],['告诉了其他同学','Other classmates'],['我已经当面和犯错的同学谈过','I already talked with the one who did wrong']],true)}
+  <div class="note sky">${L('<b>为什么不要把伤人的话转告给被说的同学？</b><br>那些话原本只伤到说话的人自己。一旦转告，它就进到了另一颗心里：对方会害怕、不安，却不知道该怎么办，也没有人保护他。<br><br><b>直接告诉老师</b>，老师既能保护被说的同学，也能帮助说错话的同学悔改。这才是真正为两个人好。','<b>Why not pass hurtful words on to the person they were about?</b><br>Those words first harmed only the one who said them. Once passed on, they enter another heart: that classmate becomes afraid and unsettled, doesn’t know what to do, and has no one protecting them.<br><br><b>Tell a teacher directly.</b> A teacher can protect the one who was talked about and help the one who spoke wrongly to repent. That is truly good for both of them.')}</div><div id="toldNote"></div>`,
+  check:d=>d.told&&d.told.length?'':L('选一个吧，诚实就好。','Choose one — just be honest.')},
+ {render:()=>`<h2>${L('把事情写清楚','Write it clearly')}</h2>
+  <div class="note sky">${L('写的时候请记得：<ul class="tips"><li>只写你<b>亲眼看到、亲耳听到</b>的，不写“听别人说”</li><li>不夸大，不猜测别人的动机</li><li>不用把脏话原样写出来，写“说了侮辱人的话”就可以</li></ul>','As you write, remember:<ul class="tips"><li>Only write what you <b>saw or heard yourself</b>, not “someone told me”</li><li>Don’t exaggerate or guess at motives</li><li>No need to copy bad words — “said insulting words” is enough</li></ul>')}</div>
+  <p class="q">${L('涉及哪位同学？','Which classmate is involved?')}<small>${L('（老师需要知道才能帮助；可写名字或年级）','(the teacher needs this to help; a name or grade)')}</small></p><input type="text" id="who" maxlength="80">
+  <p class="q">${L('大概的时间、地点','Roughly when and where')}</p><input type="text" id="when" maxlength="80" placeholder="${L('例如：周一午饭后，宿舍','e.g. Monday after lunch, dorm')}">
+  <p class="q">${L('发生了什么','What happened')}</p><textarea id="body" maxlength="3000"></textarea><div class="count" id="cnt"></div>`,
+  check:d=>d.body&&d.body.length>=4?'':L('请把事情简单写下来。','Please write briefly what happened.')},
+ {render:()=>`<h2>${L('寄出之前','Before you send')}</h2><p class="lead">${L('请诚实地勾选下面三句话。','Please honestly tick these three sentences.')}</p>
+  <label class="check"><input type="checkbox" class="ck"><span>${L('我写的是自己看到、听到的事实，没有夸大。','What I wrote is what I saw or heard, without exaggerating.')}</span></label>
+  <label class="check"><input type="checkbox" class="ck"><span>${L('从现在起，我不再和其他同学传说这件事，把它交给老师。','From now on I won’t spread this among classmates; I leave it with the teacher.')}</span></label>
+  <label class="check"><input type="checkbox" class="ck"><span>${L('我愿意为这位同学祷告，盼望他/她变好，而不是被羞辱。','I will pray for this classmate, hoping he/she grows, not that he/she is shamed.')}</span></label>
+  <div class="note sky">${L('如果你有勇气，<b>当面告诉老师</b>永远是最好的方式。写信只是第一步。','If you have the courage, <b>telling a teacher in person</b> is always the best way. A letter is only the first step.')}</div>`,
+  btn:()=>L('寄给老师','Send to teachers'),check:()=>[...document.querySelectorAll('.ck')].every(c=>c.checked)?'':L('三句都勾选后才能寄出。','Tick all three to send.')}
 ],
 idea:[
- {render:()=>`<h2>你的建议</h2><p class="lead">好的建议会让学校变得更好。具体一点，最好也说说可以怎么改。</p>
-  <p class="q">关于什么？</p>${chips('topics',['课程与作业','宿舍','饮食','活动与Chapel','规定与安排','老师与同学相处','其他'],true)}
-  <p class="q">我的建议</p><textarea id="body" maxlength="3000" placeholder="我发现……  我建议……"></textarea><div class="count" id="cnt"></div>
-  <div class="q">${chips('want',['我愿意一起帮忙'],true)}</div>`,
-  btn:'寄给老师',check:d=>d.body&&d.body.length>=4?'':'再多写几个字吧。'}
+ {render:()=>`<h2>${L('你的建议','Your suggestion')}</h2><p class="lead">${L('好的建议会让学校变得更好。具体一点，最好也说说可以怎么改。','Good ideas make our school better. Be specific, and if you can, say how it could change.')}</p>
+  <p class="q">${L('关于什么？','About what?')}</p>${chips('topics',[['课程与作业','Classes & homework'],['宿舍','Dorm'],['饮食','Food'],['活动与Chapel','Activities & Chapel'],['规定与安排','Rules & schedule'],['老师与同学相处','Teachers & classmates'],['其他','Other']],true)}
+  <p class="q">${L('我的建议','My suggestion')}</p><textarea id="body" maxlength="3000" placeholder="${L('我发现……  我建议……','I noticed…  I suggest…')}"></textarea><div class="count" id="cnt"></div>
+  <div class="q">${chips('want',[['我愿意一起帮忙','I’m willing to help']],true)}</div>`,
+  btn:()=>L('寄给老师','Send to teachers'),check:d=>d.body&&d.body.length>=4?'':L('再多写几个字吧。','Please write a little more.')}
 ],
 thanks:[
- {render:()=>`<h2>说一声谢谢</h2><p class="lead">感恩会让人心变软。谢谢谁？为了什么事？</p>
-  <p class="q">想感谢的人 <small>（可不填）</small></p><input type="text" id="who" maxlength="80" placeholder="例如：王老师 / 宿舍的同学 / 神">
-  <p class="q">我想说</p><textarea id="body" maxlength="3000"></textarea><div class="count" id="cnt"></div>
-  <div class="q">${chips('want',['可以把这句话转告给对方'],true)}</div>
-  <p class="verse" style="margin:18px 0 0"><b>“凡事谢恩，因为这是神在基督耶稣里向你们所定的旨意。”</b><br>帖撒罗尼迦前书 5:18 ·《和合本》</p>`,
-  btn:'寄给老师',check:d=>d.body&&d.body.length>=2?'':'写一句话也好。'}
+ {render:()=>`<h2>${L('说一声谢谢','Say thank you')}</h2><p class="lead">${L('感恩会让人心变软。谢谢谁？为了什么事？','Thankfulness softens the heart. Whom do you thank, and for what?')}</p>
+  <p class="q">${L('想感谢的人','Who you’re thanking')} <small>${L('（可不填）','(optional)')}</small></p><input type="text" id="who" maxlength="80" placeholder="${L('例如：王老师 / 宿舍的同学 / 神','e.g. Mr Wang / my roommates / God')}">
+  <p class="q">${L('我想说','What I want to say')}</p><textarea id="body" maxlength="3000"></textarea><div class="count" id="cnt"></div>
+  <div class="q">${chips('want',[['可以把这句话转告给对方','You may pass this on to them']],true)}</div>
+  <p class="verse" style="margin:18px 0 0"><b>“${L('凡事谢恩，因为这是神在基督耶稣里向你们所定的旨意。','Give thanks in all circumstances; for this is the will of God in Christ Jesus for you.')}”</b><br>${L('帖撒罗尼迦前书 5:18 ·《和合本》','1 Thessalonians 5:18 (ESV)')}</p>`,
+  btn:()=>L('寄给老师','Send to teachers'),check:d=>d.body&&d.body.length>=2?'':L('写一句话也好。','Even one sentence is good.')}
 ]};
 
 let cur=null,si=0,data={};
@@ -311,11 +329,11 @@ function restore(){
 function react(){
   collect();
   const n=$('#nameBox');if(n)n.hidden=!(data.want||[]).includes('希望有老师找我谈谈');
-  const dg=$('#danger');if(dg)dg.innerHTML=(data.what||[]).includes('可能有危险（伤害自己或别人）')?`<div class="note alert"><b>请不要等待。</b>如果有人可能伤害自己或别人，现在就去当面找一位老师——信箱的信不一定能马上被读到。你可以先去找老师，回来再写。</div>`:'';
-  const mn=$('#motNote');if(mn)mn.innerHTML=(data.motive||[]).includes('我很生气，想让他/她受惩罚')?`<div class="note sky">生气是真实的，你可以诚实地说出来。也请把审判交给神和老师：我们一起盼望的，是他/她回转、改变，而不是难堪。<br><span class="ref">“亲爱的弟兄，不要自己伸冤，宁可让步，听凭主怒。”—— 罗马书 12:19</span></div>`:'';
+  const dg=$('#danger');if(dg)dg.innerHTML=(data.what||[]).includes('可能有危险（伤害自己或别人）')?`<div class="note alert">${L('<b>请不要等待。</b>如果有人可能伤害自己或别人，现在就去当面找一位老师——信箱的信不一定能马上被读到。你可以先去找老师，回来再写。','<b>Please don’t wait.</b> If someone might hurt themselves or others, go to a teacher in person now — a letter may not be read right away. You can find a teacher first and write later.')}</div>`:'';
+  const mn=$('#motNote');if(mn)mn.innerHTML=(data.motive||[]).includes('我很生气，想让他/她受惩罚')?`<div class="note sky">${L('生气是真实的，你可以诚实地说出来。也请把审判交给神和老师：我们一起盼望的，是他/她回转、改变，而不是难堪。<br><span class="ref">“亲爱的弟兄，不要自己伸冤，宁可让步，听凭主怒。”—— 罗马书 12:19</span>','Your anger is real, and you can say so honestly. But leave judgment to God and to the teachers: what we hope for together is that he/she turns and changes, not that he/she is shamed.<br><span class="ref">“Beloved, never avenge yourselves, but leave it to the wrath of God.” — Romans 12:19 (ESV)</span>')}</div>`:'';
   const tn=$('#toldNote');if(tn){const t=data.told||[];let h='';
-    if(t.includes('告诉了被说、被伤害的那位同学')||t.includes('告诉了其他同学'))h+=`<div class="note brick">谢谢你的诚实。你也许是好意，想让他/她知道。现在可以做两件事：<b>停止再传</b>；如果被说的同学因此害怕或难过，请把这一点也写给老师，老师会去安慰他/她。</div>`;
-    if(t.includes('我已经当面和犯错的同学谈过'))h+=`<div class="note sky">你做了一件很勇敢的事。“倘若你的弟兄得罪你，你就去，趁着只有他和你在一处的时候，指出他的错来。”（马太福音 18:15）现在交给老师，一起帮助他/她。</div>`;
+    if(t.includes('告诉了被说、被伤害的那位同学')||t.includes('告诉了其他同学'))h+=`<div class="note brick">${L('谢谢你的诚实。你也许是好意，想让他/她知道。现在可以做两件事：<b>停止再传</b>；如果被说的同学因此害怕或难过，请把这一点也写给老师，老师会去安慰他/她。','Thank you for being honest. You may have meant well. Now you can do two things: <b>stop passing it on</b>; and if the classmate became afraid or upset, write that to the teacher too, so the teacher can comfort him/her.')}</div>`;
+    if(t.includes('我已经当面和犯错的同学谈过'))h+=`<div class="note sky">${L('你做了一件很勇敢的事。“倘若你的弟兄得罪你，你就去，趁着只有他和你在一处的时候，指出他的错来。”（马太福音 18:15）现在交给老师，一起帮助他/她。','That was brave. “If your brother sins against you, go and tell him his fault, between you and him alone.” (Matthew 18:15, ESV) Now bring it to a teacher so you can help him/her together.')}</div>`;
     tn.innerHTML=h}
   const b=$('#body'),c=$('#cnt');if(b&&c)c.textContent=b.value.length+' / 3000';
 }
@@ -324,7 +342,7 @@ function renderStep(){
   $('#prog').innerHTML=steps.length>1?steps.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join(''):'';
   $('#stepBox').innerHTML=s.render();restore();react();$('#err').textContent='';
   $('#prev').style.visibility=si?'visible':'hidden';
-  $('#next').textContent=s.btn||(si===steps.length-1?'寄给老师':'下一步');$('#next').disabled=false;
+  $('#next').textContent=s.btn?s.btn():(si===steps.length-1?L('寄给老师','Send to teachers'):L('下一步','Next'));$('#next').disabled=false;
 }
 $('#stepBox').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
   const g=b.parentElement;if(g.dataset.multi!=='1')g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
@@ -339,30 +357,32 @@ $('#next').onclick=async()=>{collect();const s=FLOWS[cur][si];const m=s.check(da
 /* ---------- sending: Google Form ---------- */
 const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function mkCode(){const a=new Uint32Array(6);crypto.getRandomValues(a);const s=[...a].map(n=>AB[n%AB.length]).join('');return s.slice(0,3)+'-'+s.slice(3)}
-const LBL={mood:'心情',topics:'有关',what:'类型',motive:'我的心意',told:'告诉过谁',who:'涉及的人',when:'时间地点',want:'希望',name:'自愿留名'};
+const LBL={mood:['心情','Feeling'],topics:['有关','About'],what:['类型','Kind'],motive:['我的心意','My hope'],told:['告诉过谁','Told'],who:['涉及的人','Who'],when:['时间地点','When/where'],want:['希望','Wants'],name:['自愿留名','Name (optional)']};
+const KEN={heart:'My heart',peer:'About a classmate',idea:'Suggestion',thanks:'Thanks'};
 function letterText(){
-  const lines=['【'+KIND[cur]+'】'];
-  Object.keys(LBL).forEach(k=>{const v=data[k];if(v&&(!Array.isArray(v)||v.length))lines.push(LBL[k]+'：'+(Array.isArray(v)?v.join('、'):v))});
-  if(cur==='peer')lines.push('已确认：写的是事实；不再向同学传说；愿意为他/她祷告');
-  lines.push('','内容：',data.body||'');
+  const tr=v=>lang==='en'?(EN[v]||v):v;
+  const lines=['【'+L(KIND[cur],KEN[cur])+'】'+(lang==='en'?'  (written in English)':'')];
+  Object.keys(LBL).forEach(k=>{const v=data[k];if(v&&(!Array.isArray(v)||v.length))lines.push(L(LBL[k][0]+'：',LBL[k][1]+': ')+(Array.isArray(v)?v.map(tr).join(L('、',', ')):tr(v)))});
+  if(cur==='peer')lines.push(L('已确认：写的是事实；不再向同学传说；愿意为他/她祷告','Confirmed: facts only; won’t spread it; will pray for him/her'));
+  lines.push('',L('内容：','Letter:'),data.body||'');
   return lines.join('\n');
 }
 const live=()=>CFG.form&&CFG.kind&&CFG.code&&CFG.text;
 async function send(){
-  const nb=$('#next');nb.disabled=true;nb.textContent='正在寄出……';$('#err').textContent='';
+  const nb=$('#next');nb.disabled=true;nb.textContent=L('正在寄出……','Sending…');$('#err').textContent='';
   const code=mkCode();
   if(live()){
     const f=new URLSearchParams();f.append(CFG.kind,KIND[cur]);f.append(CFG.code,code);f.append(CFG.text,letterText());
     try{await Promise.race([fetch(CFG.form.replace(/\/viewform.*$/,'/formResponse'),{method:'POST',mode:'no-cors',body:f}),new Promise((_,r)=>setTimeout(()=>r(new Error('t')),15000))])}
-    catch(e){$('#err').textContent='没有寄出去，可能是网络不好。请稍后再试，或当面告诉老师。';nb.disabled=false;nb.textContent='再试一次';return}
-    $('#doneTitle').textContent='信已经寄出了';
-  }else{$('#doneTitle').textContent='预览：这封信没有真的寄出';}
+    catch(e){$('#err').textContent=L('没有寄出去，可能是网络不好。请稍后再试，或当面告诉老师。','It didn’t send — maybe the network. Try again later, or tell a teacher in person.');nb.disabled=false;nb.textContent=L('再试一次','Try again');return}
+    $('#doneTitle').textContent=L('信已经寄出了','Your letter has been sent');
+  }else{$('#doneTitle').textContent=L('预览：这封信没有真的寄出','Preview: this letter was not really sent');}
   $('#codeOut').textContent=code;
   $('#codeWrap').hidden=!CFG.replies;
-  $('#doneMsg').textContent=(live()?'':'（信箱还没有连接 Google 表单。）')+(cur==='peer'?'谢谢你为同学的益处着想。老师会谨慎、温柔地处理这件事。从现在起，把它交给老师和神，不要再向别人传说。':cur==='thanks'?'你的感谢会被读到。愿你常常这样看见恩典。':cur==='idea'?'谢谢你为学校着想，老师会认真考虑。':'你的话已经被安放好了。老师会读，也会为你祷告。');
+  $('#doneMsg').textContent=(live()?'':L('（信箱还没有连接 Google 表单。）','(The letterbox is not connected to the Google Form yet.) '))+(cur==='peer'?L('谢谢你为同学的益处着想。老师会谨慎、温柔地处理这件事。从现在起，把它交给老师和神，不要再向别人传说。','Thank you for caring about your classmate’s good. The teachers will handle this carefully and gently. From now on, leave it with them and with God, and don’t pass it on to others.'):cur==='thanks'?L('你的感谢会被读到。愿你常常这样看见恩典。','Your thanks will be read. May you keep seeing grace like this.'):cur==='idea'?L('谢谢你为学校着想，老师会认真考虑。','Thank you for thinking of our school. The teachers will consider it seriously.'):L('你的话已经被安放好了。老师会读，也会为你祷告。','Your words are in safe hands. A teacher will read them and pray for you.'));
   show('done');
 }
-$('#copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('#codeOut').textContent);$('#copyCode').textContent='已复制'}catch(e){$('#copyCode').textContent='请手动抄下'}};
+$('#copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('#codeOut').textContent);$('#copyCode').textContent=L('已复制','Copied')}catch(e){$('#copyCode').textContent=L('请手动抄下','Please copy it by hand')}};
 
 /* ---------- reply lookup: published CSV of the 回信 tab only ---------- */
 function csv(t){const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
@@ -371,19 +391,21 @@ function csv(t){const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){con
   if(c||r.length){r.push(c);R.push(r)}return R}
 const norm=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 $('#toReply').hidden=!CFG.replies;
+$('#langBtn').onclick=()=>{collect();lang=lang==='en'?'zh':'en';try{localStorage.setItem('hora-lang',lang)}catch(e){}applyLang();if(!$('#flow').hidden)renderStep()};
+applyLang();
 $('#lookBtn').onclick=async()=>{
   const raw=norm($('#codeIn').value);const out=$('#replyOut');
-  if(raw.length!==6){out.innerHTML='<p class="err">取信码是 6 位，例如 K7P-2QM。</p>';return}
-  out.innerHTML='<p class="lead">正在找……</p>';
+  if(raw.length!==6){out.innerHTML='<p class="err">'+L('取信码是 6 位，例如 K7P-2QM。','The code has 6 characters, e.g. K7P-2QM.')+'</p>';return}
+  out.innerHTML='<p class="lead">'+L('正在找……','Looking…')+'</p>';
   try{const t=await (await fetch(CFG.replies,{cache:'no-store'})).text();
     const hit=csv(t).filter(r=>norm(r[0])===raw&&(r[1]||'').trim()).pop();
     out.innerHTML='';
     if(hit){const n=document.createElement('div');n.className='note sky';
-      const h=document.createElement('p');h.className='ref';h.textContent='老师的回信'+(hit[2]?' · '+hit[2]:'');
+      const h=document.createElement('p');h.className='ref';h.textContent=L('老师的回信','Reply from a teacher')+(hit[2]?' · '+hit[2]:'');
       const p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.style.margin='6px 0 0';p.textContent=hit[1];
       n.append(h,p);out.append(n)}
-    else out.innerHTML='<div class="note sky">老师还没有回信。老师可能还在读、在祷告，过几天再来看看吧。</div>';
-  }catch(e){out.innerHTML='<p class="err">暂时打不开，请稍后再试。</p>'}
+    else out.innerHTML='<div class="note sky">'+L('老师还没有回信。老师可能还在读、在祷告，过几天再来看看吧。','No reply yet. A teacher may still be reading and praying — check again in a few days.')+'</div>';
+  }catch(e){out.innerHTML='<p class="err">'+L('暂时打不开，请稍后再试。','Can’t open right now. Please try again later.')+'</p>'}
 };
 }
 </script>
