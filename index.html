@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hora 心语信箱</title>
+<meta name="claude:search" content="An anonymous letterbox for students of a Christian school: they can share worries, raise concerns about classmates through a guided reflection, give suggestions and write thanks. Warm navy, brick-red and sky-blue design with an envelope illustration. Teachers read letters in a sheet and reply by a pickup code. Also called a suggestion box, counseling mailbox or 树洞.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, pastoral — a safe corner of the school, never a complaint desk
+   IDEA: a school letterbox in the brick wall of the crest; each letter is written slowly, step by step
+   PICTURE: brick wall with a navy letter slot and an envelope going in (from the Hora crest)
+   COLOUR+TYPE: navy ink #0c2152, brick #a3262a, sky #2f7fc1 on white; Noto Serif SC titles, Noto Sans SC body
+   LAYOUT: one calm column (max 720) for writing; doors as a 2x2 grid; letters go to a Google Form */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1426);--soft:light-dark(#f2f5fa,#16203a);--card:light-dark(#ffffff,#121b33);--ink:light-dark(#0c2152,#e7ecf7);--mute:light-dark(#53607e,#a6b1c9);--line:light-dark(#d9e0ec,#2a3656);--brick:light-dark(#a3262a,#e0656a);--sky:light-dark(#2f7fc1,#7db7ea);--skysoft:light-dark(#e6f0fa,#1a2c4a);--bricksoft:light-dark(#fbeceb,#3a1c22);--navy:#0c2152}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.2;text-wrap:balance;margin:0}
+.en{display:block;font:500 13px/1.4 "Noto Sans SC",sans-serif;color:var(--mute);letter-spacing:.01em}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
+.top img{width:30px;height:auto}
+.top b{font-family:"Noto Serif SC",serif;font-size:17px}
+.top .sp{flex:1}
+.tlink{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.tlink.t{border-color:var(--brick);color:var(--brick)}
+</style>
+<header class="top">
+  <img id="crestS" alt="Hora 校徽">
+  <b>Hora 心语信箱</b>
+  <span class="sp"></span>
+  <button class="tlink" id="toReply" type="button">查看回信</button>
+</header>
+
+<!-- HOME -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(28px,5vw,56px) 0 12px}
+.hero h1{font-size:clamp(32px,5vw,46px)}
+.hero p{color:var(--mute);margin:14px 0 0;max-width:30em}
+.fig{position:relative;aspect-ratio:1/0.86}
+.fig svg{width:100%;height:100%}
+.promise{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.promise span{background:var(--skysoft);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:14px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 10px}
+.door{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 18px 16px;cursor:pointer;display:grid;gap:6px;min-height:150px;transition:border-color .2s,transform .2s}
+.door:hover{border-color:var(--sky);transform:translateY(-2px)}
+.door h3{font-size:21px}
+.door p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.6}
+.door .ic{width:38px;height:38px}
+.door.peer{border-color:light-dark(#e8c6c6,#5a2b33)}
+.verse{border-left:3px solid var(--sky);padding:4px 0 4px 16px;margin:26px 0;color:var(--mute);font-size:15px}
+.verse b{color:var(--ink);font-weight:500;font-family:"Noto Serif SC",serif;font-size:16.5px}
+.foot{font-size:13.5px;color:var(--mute);padding:10px 0 40px;border-top:1px solid var(--line);margin-top:20px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.fig{max-width:340px;justify-self:center;width:100%;order:-1}.doors{grid-template-columns:1fr}.door{min-height:0}}
+@keyframes drop{0%{transform:translate(0,-26px);opacity:0}30%{opacity:1}70%{transform:translate(0,0)}100%{transform:translate(0,0)}}
+.env{animation:drop 2.6s ease-out .3s both}
+</style>
+<main id="home" class="wrap">
+  <section class="hero">
+    <div>
+      <h1>有话，可以慢慢说<span class="en" style="font-size:15px;margin-top:8px">A quiet place to say what's on your heart</span></h1>
+      <p>这里没有人看着你，也没有同学会知道。你的困惑、担心、建议和感谢，都可以写下来，只寄给老师。</p>
+      <div class="promise"><span>不用登录</span><span>不需要写名字</span><span>不记录你是谁</span><span>只有老师能读</span></div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 340 292">
+        <defs>
+          <pattern id="bricks" width="56" height="28" patternUnits="userSpaceOnUse">
+            <rect width="56" height="28" fill="#a3262a"/>
+            <path d="M0 13.5H56M0 27.5H56M28 0V13.5M0 14V28M56 14V28" stroke="#7d1b1f" stroke-width="1.4"/>
+          </pattern>
+          <linearGradient id="lit" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M30 70 L170 20 L310 70 V250 Q170 300 30 250Z" fill="url(#bricks)"/>
+        <path d="M30 70 L170 20 L310 70 V250 Q170 300 30 250Z" fill="url(#lit)"/>
+        <path d="M20 74 L170 18 L320 74" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M20 74 L170 18 L320 74" fill="none" stroke="#0c2152" stroke-width="2" stroke-linejoin="round" transform="translate(0,8)"/>
+        <path d="M30 222 Q170 196 310 222 V250 Q170 300 30 250Z" fill="#2f7fc1"/>
+        <g stroke="#1e5f98" stroke-width="1.2" opacity=".7"><path d="M50 234H290M44 244H296M60 254H280M90 264H250"/></g>
+        <rect x="96" y="124" width="148" height="86" rx="10" fill="#0c2152"/>
+        <rect x="104" y="132" width="132" height="70" rx="6" fill="#16306e"/>
+        <rect x="118" y="148" width="104" height="10" rx="5" fill="#050d24"/>
+        <text x="170" y="188" text-anchor="middle" fill="#fff" font-size="15" font-family="Noto Serif SC,serif" font-weight="600">心 语 信 箱</text>
+        <g class="env">
+          <rect x="130" y="80" width="80" height="54" rx="4" fill="#fff" stroke="#0c2152" stroke-width="2"/>
+          <path d="M130 84 L170 112 L210 84" fill="none" stroke="#0c2152" stroke-width="2"/>
+          <path d="M170 100 c-6 -8 -16 -2 -10 6 l10 9 l10 -9 c6 -8 -4 -14 -10 -6z" fill="#a3262a"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="doors">
+    <button class="door" data-flow="heart" type="button">
+      <svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--skysoft)"/><path d="M12 22c0-6 5-10 8-10s8 4 8 10c0 4-4 7-8 7-2 0-3 1-5 2l1-3c-2-1-4-3-4-6z" fill="none" stroke="var(--sky)" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <h3>我的心里话<span class="en">My worries</span></h3>
+      <p>学习、朋友、家里、信仰……心里的困惑和难过，说给老师听。</p>
+    </button>
+    <button class="door peer" data-flow="peer" type="button">
+      <svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--bricksoft)"/><circle cx="15" cy="16" r="4" fill="none" stroke="var(--brick)" stroke-width="2.2"/><circle cx="26" cy="16" r="4" fill="none" stroke="var(--brick)" stroke-width="2.2"/><path d="M8 29c1-4 4-6 7-6s5 1 6 3M19 29c1-4 4-6 7-6s6 2 7 6" fill="none" stroke="var(--brick)" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <h3>关于同学的事<span class="en">About a classmate</span></h3>
+      <p>看到或听到让你担心的事？我们先一起想一想，再告诉老师。</p>
+    </button>
+    <button class="door" data-flow="idea" type="button">
+      <svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--skysoft)"/><path d="M20 9a8 8 0 0 0-5 14c1 1 2 2 2 4h6c0-2 1-3 2-4a8 8 0 0 0-5-14zM17 31h6" fill="none" stroke="var(--sky)" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <h3>建议与意见<span class="en">Ideas &amp; suggestions</span></h3>
+      <p>课程、宿舍、饮食、活动……哪里可以变得更好？</p>
+    </button>
+    <button class="door" data-flow="thanks" type="button">
+      <svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--skysoft)"/><path d="M20 30s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z" fill="none" stroke="var(--brick)" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <h3>感恩的话<span class="en">Thanks</span></h3>
+      <p>想谢谢一位老师、同学，或是为一件事感恩。</p>
+    </button>
+  </div>
+
+  <p class="verse"><b>“你们要将一切的忧虑卸给神，因为他顾念你们。”</b><br>彼得前书 5:7 ·《和合本》</p>
+  <p class="foot">如果有人正处在危险中，或你想伤害自己，请不要只写信——今天就当面告诉一位你信任的老师或父母。紧急情况请拨打 <b>112</b>。</p>
+</main>
+
+<!-- FLOW -->
+<style>
+.flow{padding-top:clamp(22px,4vw,40px);padding-bottom:60px}
+.back{background:none;border:0;color:var(--mute);cursor:pointer;padding:8px 0;min-height:44px;font-size:15px}
+.prog{display:flex;gap:6px;margin:6px 0 22px}
+.prog i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.prog i.on{background:var(--sky)}
+.step h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
+.step .lead{color:var(--mute);margin:0 0 18px}
+.q{font-weight:700;margin:22px 0 10px}
+.q small{font-weight:400;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--sky);background:var(--skysoft);font-weight:500}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.7}
+textarea{min-height:190px;resize:vertical}
+.note{border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px;line-height:1.7}
+.note.sky{background:var(--skysoft)}
+.note.brick{background:var(--bricksoft)}
+.note.alert{background:var(--bricksoft);border:2px solid var(--brick)}
+.note b{font-weight:700}
+.sc{font-family:"Noto Serif SC",serif;font-size:17px;line-height:1.75;margin:0 0 4px}
+.ref{font-size:13.5px;color:var(--mute)}
+.verses{display:grid;gap:14px;margin:18px 0}
+.verses div{border-left:3px solid var(--sky);padding-left:14px}
+ul.tips{margin:8px 0 0;padding-left:1.2em}
+ul.tips li{margin:3px 0}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;margin:10px 0;cursor:pointer;background:var(--card)}
+.check input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:#2f7fc1}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:28px}
+.btn{border:0;border-radius:999px;padding:12px 26px;min-height:48px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff}
+:root[data-theme=dark] .btn{background:#e7ecf7;color:#0c2152}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#e7ecf7;color:#0c2152}}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.err{color:var(--brick);font-size:14px;min-height:1.4em;margin-top:8px}
+.count{font-size:13px;color:var(--mute);text-align:right}
+</style>
+<main id="flow" class="wrap flow" hidden>
+  <button class="back" id="flowBack" type="button">← 回到信箱首页</button>
+  <div class="prog" id="prog"></div>
+  <div id="stepBox" class="step"></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="nav"><button class="btn ghost" id="prev" type="button">上一步</button><button class="btn" id="next" type="button">下一步</button></div>
+</main>
+
+<!-- DONE -->
+<style>
+.done{text-align:center;padding-top:clamp(36px,6vw,70px);padding-bottom:60px}
+.done h2{font-size:clamp(28px,4.5vw,38px)}
+.code{display:inline-block;font:700 clamp(30px,7vw,44px)/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;background:var(--skysoft);border-radius:16px;padding:16px 24px;margin:16px 0 6px}
+.done p{color:var(--mute);max-width:32em;margin:10px auto}
+.done .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+</style>
+<main id="done" class="wrap done" hidden>
+  <svg width="86" height="70" viewBox="0 0 86 70" aria-hidden="true"><rect x="3" y="8" width="80" height="54" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><path d="M3 13l40 28 40-28" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M43 30c-6-8-16-2-10 6l10 9 10-9c6-8-4-14-10-6z" fill="#a3262a"/></svg>
+  <h2 id="doneTitle">信已经寄出了</h2>
+  <p id="doneMsg"></p>
+  <div id="codeWrap">
+    <p style="margin-bottom:0">这是你的<b>取信码</b>，请抄在本子上（这里不会替你保存）：</p>
+    <div class="code" id="codeOut"></div>
+    <p>过几天，可以点右上角“查看回信”，输入取信码，读老师写给你的回信。</p>
+  </div>
+  <div class="row"><button class="btn" id="copyCode" type="button">复制取信码</button><button class="btn ghost" id="homeBtn" type="button">回到首页</button></div>
+</main>
+
+<!-- REPLY LOOKUP -->
+<main id="reply" class="wrap flow" hidden>
+  <button class="back" data-home type="button">← 回到信箱首页</button>
+  <div class="step">
+    <h2>读老师的回信<span class="en">Read a teacher's reply</span></h2>
+    <p class="lead">输入你寄信时得到的取信码。</p>
+    <input type="text" id="codeIn" maxlength="9" placeholder="例如 K7P-2QM" autocomplete="off" style="max-width:280px;font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase">
+    <div class="nav" style="justify-content:flex-start"><button class="btn" id="lookBtn" type="button">打开</button></div>
+    <div id="replyOut"></div>
+  </div>
+</main>
+
+
+<script>
+{
+/* ===== 老师设置：填好下面四项（见设置说明），留空时页面为“预览模式” ===== */
+const CFG={
+  form:'https://docs.google.com/forms/d/e/1FAIpQLScZ7M73CHmVZIPeQLc9ixx7qQozlEqwrATi-rBAAcdVQyObdg/viewform',   // Google 表单链接，例如 https://docs.google.com/forms/d/e/XXXX/viewform
+  kind:'entry.1061335606',   // “类型”题的 entry 编号，例如 entry.111111
+  code:'entry.320447141',   // “取信码”题的 entry 编号
+  text:'entry.1903039191',   // “信件内容”题的 entry 编号
+  replies:'https://docs.google.com/spreadsheets/d/e/2PACX-1vS4Xsd3pM3Ih4_vEO9BMkJjdVGlCNPmrb3vGaFRsJ5KOwr-ggwt5nTDeitdbgC7A6IvgrMY3YoM7g1V/pub?gid=777&single=true&output=csv' // 只发布“回信”工作表的 CSV 链接（可不填；不填则隐藏“查看回信”）
+};
+const CREST="data:image/png;base64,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";
+document.getElementById('crestS').src=CREST;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIND={heart:'心里话',peer:'关于同学',idea:'建议意见',thanks:'感恩'};
+
+
+/* ---------- views ---------- */
+const views=['home','flow','done','reply'];
+function show(v){views.forEach(x=>$('#'+x).hidden=x!==v);window.scrollTo(0,0)}
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));
+$('#homeBtn').onclick=()=>show('home');
+$('#toReply').onclick=()=>{$('#replyOut').innerHTML='';show('reply')};
+
+/* ---------- flows ---------- */
+const chips=(g,opts,multi)=>`<div class="chips" data-g="${g}" data-multi="${multi?1:0}">${opts.map(o=>`<button type="button" class="chip" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+const sv=(text,ref)=>`<div><p class="sc">“${text}”</p><span class="ref">${ref} ·《和合本》</span></div>`;
+const SAFE=`<div class="note brick">如果你想伤害自己，或者有人正在伤害你、让你害怕，请不要只写在这里——<b>今天就当面告诉一位你信任的老师或父母</b>。紧急情况请拨打 <b>112</b>。</div>`;
+
+const FLOWS={
+heart:[
+ {render:()=>`<h2>你现在心里怎么样？</h2><p class="lead">不用想得很清楚，选最接近的就好。</p>
+  <p class="q">此刻的心情</p>${chips('mood',['平静','难过','焦虑','生气','孤单','累了','说不清'],false)}
+  <p class="q">和什么有关？<small>（可多选）</small></p>${chips('topics',['学习','朋友','家里','老师','信仰','自己的身体或情绪','宿舍生活','其他'],true)}${SAFE}`,
+  check:d=>d.mood?'' :'选一个最接近的心情吧。'},
+ {render:()=>`<h2>慢慢写下来</h2><p class="lead">不用担心写得好不好，也不用写名字。老师会认真读。</p>
+  <textarea id="body" maxlength="3000" placeholder="最近让我困惑/难过的是……"></textarea><div class="count" id="cnt"></div>
+  <p class="q">你希望怎样的回应？<small>（可多选）</small></p>${chips('want',['只是想说出来','希望老师回信','希望老师为我祷告','希望有老师找我谈谈'],true)}
+  <div id="nameBox" hidden><p class="q">如果希望老师找你，可以留下名字或班级 <small>（自愿；不留也可以，老师会通过回信和你联系）</small></p><input type="text" id="name" maxlength="40"></div>`,
+  check:d=>d.body&&d.body.length>=4?'':'再多写几个字吧。'}
+],
+peer:[
+ {render:()=>`<h2>先停一下，安静片刻</h2><p class="lead">这不是一个“告状箱”。你愿意说出来，说明你在乎——在乎被伤害的人，也在乎犯错的人。在写之前，请先读一读这几句话，为这件事和这位同学安静祷告一下。</p>
+  <div class="verses">${sv('污秽的言语，一句不可出口，只要随事说造就人的好话，叫听见的人得益处。','以弗所书 4:29')}${sv('火缺了柴就必熄灭；无人传舌，争竞便止息。','箴言 26:20')}${sv('各人不要单顾自己的事，也要顾别人的事。','腓立比书 2:4')}</div>`,
+  btn:'我准备好了',check:()=>''},
+ {render:()=>`<h2>发生了什么事？</h2><p class="lead">先选一个大概的类型。</p>${chips('what',['伤人的话、脏话','欺负、嘲笑或排挤','可能有危险（伤害自己或别人）','违反校规','其他'],true)}<div id="danger"></div>`,
+  check:d=>d.what&&d.what.length?'':'选一个最接近的类型。'},
+ {render:()=>`<h2>看一看自己的心</h2><p class="lead">诚实地问自己：我说出这件事，是希望怎样？没有标准答案，老师也会读到你的这份心。</p>
+  <p class="q">我希望……<small>（可多选）</small></p>${chips('motive',['他/她能改正、变得更好','保护被伤害的同学','我自己受到了影响，需要帮助','班里的风气能变好','我很生气，想让他/她受惩罚','我也说不清'],true)}<div id="motNote"></div>`,
+  check:d=>d.motive&&d.motive.length?'':'选一个最接近你心意的。'},
+ {render:()=>`<h2>这件事，你告诉过谁？</h2><p class="lead">这一步很重要。</p>
+  ${chips('told',['还没有告诉任何同学','告诉了被说、被伤害的那位同学','告诉了其他同学','我已经当面和犯错的同学谈过'],true)}
+  <div class="note sky"><b>为什么不要把伤人的话转告给被说的同学？</b><br>那些话原本只伤到说话的人自己。一旦转告，它就进到了另一颗心里：对方会害怕、不安，却不知道该怎么办，也没有人保护他。<br><br><b>直接告诉老师</b>，老师既能保护被说的同学，也能帮助说错话的同学悔改。这才是真正为两个人好。</div><div id="toldNote"></div>`,
+  check:d=>d.told&&d.told.length?'':'选一个吧，诚实就好。'},
+ {render:()=>`<h2>把事情写清楚</h2>
+  <div class="note sky">写的时候请记得：<ul class="tips"><li>只写你<b>亲眼看到、亲耳听到</b>的，不写“听别人说”</li><li>不夸大，不猜测别人的动机</li><li>不用把脏话原样写出来，写“说了侮辱人的话”就可以</li></ul></div>
+  <p class="q">涉及哪位同学？<small>（老师需要知道才能帮助；可写名字或年级）</small></p><input type="text" id="who" maxlength="80">
+  <p class="q">大概的时间、地点</p><input type="text" id="when" maxlength="80" placeholder="例如：周一午饭后，宿舍">
+  <p class="q">发生了什么</p><textarea id="body" maxlength="3000"></textarea><div class="count" id="cnt"></div>`,
+  check:d=>d.body&&d.body.length>=4?'':'请把事情简单写下来。'},
+ {render:()=>`<h2>寄出之前</h2><p class="lead">请诚实地勾选下面三句话。</p>
+  <label class="check"><input type="checkbox" class="ck"><span>我写的是自己看到、听到的事实，没有夸大。</span></label>
+  <label class="check"><input type="checkbox" class="ck"><span>从现在起，我不再和其他同学传说这件事，把它交给老师。</span></label>
+  <label class="check"><input type="checkbox" class="ck"><span>我愿意为这位同学祷告，盼望他/她变好，而不是被羞辱。</span></label>
+  <div class="note sky">如果你有勇气，<b>当面告诉老师</b>永远是最好的方式。写信只是第一步。</div>`,
+  btn:'寄给老师',check:()=>[...document.querySelectorAll('.ck')].every(c=>c.checked)?'':'三句都勾选后才能寄出。'}
+],
+idea:[
+ {render:()=>`<h2>你的建议</h2><p class="lead">好的建议会让学校变得更好。具体一点，最好也说说可以怎么改。</p>
+  <p class="q">关于什么？</p>${chips('topics',['课程与作业','宿舍','饮食','活动与Chapel','规定与安排','老师与同学相处','其他'],true)}
+  <p class="q">我的建议</p><textarea id="body" maxlength="3000" placeholder="我发现……  我建议……"></textarea><div class="count" id="cnt"></div>
+  <div class="q">${chips('want',['我愿意一起帮忙'],true)}</div>`,
+  btn:'寄给老师',check:d=>d.body&&d.body.length>=4?'':'再多写几个字吧。'}
+],
+thanks:[
+ {render:()=>`<h2>说一声谢谢</h2><p class="lead">感恩会让人心变软。谢谢谁？为了什么事？</p>
+  <p class="q">想感谢的人 <small>（可不填）</small></p><input type="text" id="who" maxlength="80" placeholder="例如：王老师 / 宿舍的同学 / 神">
+  <p class="q">我想说</p><textarea id="body" maxlength="3000"></textarea><div class="count" id="cnt"></div>
+  <div class="q">${chips('want',['可以把这句话转告给对方'],true)}</div>
+  <p class="verse" style="margin:18px 0 0"><b>“凡事谢恩，因为这是神在基督耶稣里向你们所定的旨意。”</b><br>帖撒罗尼迦前书 5:18 ·《和合本》</p>`,
+  btn:'寄给老师',check:d=>d.body&&d.body.length>=2?'':'写一句话也好。'}
+]};
+
+let cur=null,si=0,data={};
+function start(k){cur=k;si=0;data={kind:k};show('flow');renderStep()}
+document.querySelectorAll('[data-flow]').forEach(b=>b.onclick=()=>start(b.dataset.flow));
+$('#flowBack').onclick=()=>show('home');
+
+function collect(){
+  document.querySelectorAll('#stepBox .chips').forEach(g=>{
+    const on=[...g.querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.v);
+    data[g.dataset.g]=g.dataset.multi==='1'?on:(on[0]||'');
+  });
+  ['body','who','when','name'].forEach(id=>{const el=document.getElementById(id);if(el)data[id]=el.value.trim()});
+}
+function restore(){
+  document.querySelectorAll('#stepBox .chips').forEach(g=>{
+    const v=data[g.dataset.g];const set=Array.isArray(v)?v:[v];
+    g.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',set.includes(b.dataset.v)))});
+  ['body','who','when','name'].forEach(id=>{const el=document.getElementById(id);if(el&&data[id])el.value=data[id]});
+}
+function react(){
+  collect();
+  const n=$('#nameBox');if(n)n.hidden=!(data.want||[]).includes('希望有老师找我谈谈');
+  const dg=$('#danger');if(dg)dg.innerHTML=(data.what||[]).includes('可能有危险（伤害自己或别人）')?`<div class="note alert"><b>请不要等待。</b>如果有人可能伤害自己或别人，现在就去当面找一位老师——信箱的信不一定能马上被读到。你可以先去找老师，回来再写。</div>`:'';
+  const mn=$('#motNote');if(mn)mn.innerHTML=(data.motive||[]).includes('我很生气，想让他/她受惩罚')?`<div class="note sky">生气是真实的，你可以诚实地说出来。也请把审判交给神和老师：我们一起盼望的，是他/她回转、改变，而不是难堪。<br><span class="ref">“亲爱的弟兄，不要自己伸冤，宁可让步，听凭主怒。”—— 罗马书 12:19</span></div>`:'';
+  const tn=$('#toldNote');if(tn){const t=data.told||[];let h='';
+    if(t.includes('告诉了被说、被伤害的那位同学')||t.includes('告诉了其他同学'))h+=`<div class="note brick">谢谢你的诚实。你也许是好意，想让他/她知道。现在可以做两件事：<b>停止再传</b>；如果被说的同学因此害怕或难过，请把这一点也写给老师，老师会去安慰他/她。</div>`;
+    if(t.includes('我已经当面和犯错的同学谈过'))h+=`<div class="note sky">你做了一件很勇敢的事。“倘若你的弟兄得罪你，你就去，趁着只有他和你在一处的时候，指出他的错来。”（马太福音 18:15）现在交给老师，一起帮助他/她。</div>`;
+    tn.innerHTML=h}
+  const b=$('#body'),c=$('#cnt');if(b&&c)c.textContent=b.value.length+' / 3000';
+}
+function renderStep(){
+  const steps=FLOWS[cur],s=steps[si];
+  $('#prog').innerHTML=steps.length>1?steps.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join(''):'';
+  $('#stepBox').innerHTML=s.render();restore();react();$('#err').textContent='';
+  $('#prev').style.visibility=si?'visible':'hidden';
+  $('#next').textContent=s.btn||(si===steps.length-1?'寄给老师':'下一步');$('#next').disabled=false;
+}
+$('#stepBox').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  const g=b.parentElement;if(g.dataset.multi!=='1')g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');react()});
+$('#stepBox').addEventListener('input',react);
+$('#prev').onclick=()=>{collect();if(si>0){si--;renderStep()}};
+$('#next').onclick=async()=>{collect();const s=FLOWS[cur][si];const m=s.check(data);
+  if(m){$('#err').textContent=m;return}
+  if(si<FLOWS[cur].length-1){si++;renderStep();return}
+  await send()};
+
+/* ---------- sending: Google Form ---------- */
+const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function mkCode(){const a=new Uint32Array(6);crypto.getRandomValues(a);const s=[...a].map(n=>AB[n%AB.length]).join('');return s.slice(0,3)+'-'+s.slice(3)}
+const LBL={mood:'心情',topics:'有关',what:'类型',motive:'我的心意',told:'告诉过谁',who:'涉及的人',when:'时间地点',want:'希望',name:'自愿留名'};
+function letterText(){
+  const lines=['【'+KIND[cur]+'】'];
+  Object.keys(LBL).forEach(k=>{const v=data[k];if(v&&(!Array.isArray(v)||v.length))lines.push(LBL[k]+'：'+(Array.isArray(v)?v.join('、'):v))});
+  if(cur==='peer')lines.push('已确认：写的是事实；不再向同学传说；愿意为他/她祷告');
+  lines.push('','内容：',data.body||'');
+  return lines.join('\n');
+}
+const live=()=>CFG.form&&CFG.kind&&CFG.code&&CFG.text;
+async function send(){
+  const nb=$('#next');nb.disabled=true;nb.textContent='正在寄出……';$('#err').textContent='';
+  const code=mkCode();
+  if(live()){
+    const f=new URLSearchParams();f.append(CFG.kind,KIND[cur]);f.append(CFG.code,code);f.append(CFG.text,letterText());
+    try{await Promise.race([fetch(CFG.form.replace(/\/viewform.*$/,'/formResponse'),{method:'POST',mode:'no-cors',body:f}),new Promise((_,r)=>setTimeout(()=>r(new Error('t')),15000))])}
+    catch(e){$('#err').textContent='没有寄出去，可能是网络不好。请稍后再试，或当面告诉老师。';nb.disabled=false;nb.textContent='再试一次';return}
+    $('#doneTitle').textContent='信已经寄出了';
+  }else{$('#doneTitle').textContent='预览：这封信没有真的寄出';}
+  $('#codeOut').textContent=code;
+  $('#codeWrap').hidden=!CFG.replies;
+  $('#doneMsg').textContent=(live()?'':'（信箱还没有连接 Google 表单。）')+(cur==='peer'?'谢谢你为同学的益处着想。老师会谨慎、温柔地处理这件事。从现在起，把它交给老师和神，不要再向别人传说。':cur==='thanks'?'你的感谢会被读到。愿你常常这样看见恩典。':cur==='idea'?'谢谢你为学校着想，老师会认真考虑。':'你的话已经被安放好了。老师会读，也会为你祷告。');
+  show('done');
+}
+$('#copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('#codeOut').textContent);$('#copyCode').textContent='已复制'}catch(e){$('#copyCode').textContent='请手动抄下'}};
+
+/* ---------- reply lookup: published CSV of the 回信 tab only ---------- */
+function csv(t){const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'){r.push(c);R.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}
+  if(c||r.length){r.push(c);R.push(r)}return R}
+const norm=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+$('#toReply').hidden=!CFG.replies;
+$('#lookBtn').onclick=async()=>{
+  const raw=norm($('#codeIn').value);const out=$('#replyOut');
+  if(raw.length!==6){out.innerHTML='<p class="err">取信码是 6 位，例如 K7P-2QM。</p>';return}
+  out.innerHTML='<p class="lead">正在找……</p>';
+  try{const t=await (await fetch(CFG.replies,{cache:'no-store'})).text();
+    const hit=csv(t).filter(r=>norm(r[0])===raw&&(r[1]||'').trim()).pop();
+    out.innerHTML='';
+    if(hit){const n=document.createElement('div');n.className='note sky';
+      const h=document.createElement('p');h.className='ref';h.textContent='老师的回信'+(hit[2]?' · '+hit[2]:'');
+      const p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.style.margin='6px 0 0';p.textContent=hit[1];
+      n.append(h,p);out.append(n)}
+    else out.innerHTML='<div class="note sky">老师还没有回信。老师可能还在读、在祷告，过几天再来看看吧。</div>';
+  }catch(e){out.innerHTML='<p class="err">暂时打不开，请稍后再试。</p>'}
+};
+}
+</script>
+</body>
+</html>
