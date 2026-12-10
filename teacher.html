@@ -88,6 +88,7 @@ header p{margin:0;color:var(--mute);font-size:14px}
     <label><input type="checkbox" id="bw"> 黑白预览</label>
     <select class="fsel" id="fontAll" aria-label="全部字体"><option value="">全部字体…</option></select>
     <button class="btn ghost sm" id="shuffleAll" type="button">全部换风格</button>
+    <button class="btn ghost sm" id="noStamp" type="button">全部去掉邮戳</button>
     <button class="btn ghost sm" id="printAll" type="button">打印</button>
     <button class="btn sm" id="zipAll" type="button">全部下载</button>
   </div>
@@ -159,6 +160,9 @@ header p{margin:0;color:var(--mute);font-size:14px}
 .card.en.s-paper .body{font-size:28px}.card.en .paper .body{font-size:30px}.card.en .paper .to{font-size:36px}
 .card.en{font-family:Georgia,"Noto Serif SC",serif}
 .s-quote .to{font:500 18px/1.4 "Noto Sans SC",sans-serif;letter-spacing:.1em;border-left:4px solid #2f7fc1;padding-left:12px}
+.sig{display:flex;align-items:center;gap:12px}.sig .sigt{flex:1;min-width:0}
+.pm{width:118px;flex:none;transform:rotate(var(--r,-8deg));opacity:.93;margin:4px 0 4px -6px}
+.s-post .stamp img{width:100%;height:100%;object-fit:contain}.s-post .stamp.img{border:0;padding:0}
 .card.ff .to,.card.ff .body,.card.ff .from,.card.ff .ttl,.card.ff .head,.card.ff .wr b,.card.ff .band b{font-family:var(--f)!important;font-weight:400}
 .card.ff .body{line-height:1.8}
 .fsel{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;background:#fff;font-size:14px}
@@ -227,20 +231,23 @@ function wreath(){let s='';for(let i=0;i<28;i++){const a=i/28*Math.PI*2,r=106,x=
   return `<svg viewBox="0 0 250 250"><circle cx="125" cy="125" r="106" fill="none" stroke="#14213d" stroke-width="1.5"/>${s}</svg>`}
 const FONTS={auto:['跟随风格',''],kai:['楷体','"LXGW WenKai",KaiTi,serif','Georgia,serif'],hand:['毛笔手写','"Ma Shan Zheng",cursive','Caveat,cursive'],xing:['行书','"Long Cang",cursive','Caveat,cursive'],cao:['草书','"Zhi Mang Xing",cursive','Caveat,cursive'],song:['宋体','"Noto Serif SC",serif','Georgia,serif'],hei:['黑体','"Noto Sans SC",sans-serif','system-ui,Arial,sans-serif'],wenya:['文雅','"ZCOOL XiaoWei",serif','Georgia,serif'],keai:['可爱','"ZCOOL KuaiLe",cursive','Caveat,cursive']};
 const fontOpts=v=>Object.entries(FONTS).map(([k,f])=>`<option value="${k}"${k===v?' selected':''}>${f[0]}</option>`).join('');
+const STAMPS=['Hora 信箱','校徽','Thank You','和平鸽','十字方印','Grace Post','明灯','纸飞机'];
+const stampOpts=v=>`<option value="-1"${v<0?' selected':''}>不要邮戳</option>`+STAMPS.map((n,i)=>`<option value="${i}"${i===v?' selected':''}>邮戳：${n}</option>`).join('');
+function randStamp(c){c.stamp=Math.floor(Math.random()*STAMPS.length);c.rot=(Math.random()*24-12).toFixed(1)}
 const STYLES=['paper','post','note','frame','hora','wreath','quote'];
 const SNAME={paper:'信纸',post:'明信片',note:'便利贴',frame:'古典边框',hora:'Hora 校徽',wreath:'花环',quote:'极简'};
 function randStyle(prev){let s;do{s=pick(STYLES)}while(s===prev);return s}
 function cardHTML(c){
   if(!c.w)c.w=words(c);let html=cardInner(c);if(c.en)html=html.replace('class="card ','class="card en ');const f=FONTS[c.font||'auto'];if(f&&f[1])html=html.replace('class="card ',`style='--f:${c.en?f[2]:f[1]}' class="card ff `);return html}
-function cardInner(c){const w=c.w;const B=`<div class="body">${esc(c.body)}</div>`,V=`<div class="vs">“${esc(w.verse[0])}” ${esc(w.verse[1])}</div>`,F=`<div class="from">${esc(w.from)}</div><div class="date">${esc(c.en?enDate(c.date):c.date)}</div>`,T=`<div class="to">${esc(w.to)}</div>`;
+function cardInner(c){const w=c.w;if(c.stamp===undefined)randStamp(c);const has=c.stamp>=0,PM='';const B=`<div class="body">${esc(c.body)}</div>`,V=`<div class="vs">“${esc(w.verse[0])}” ${esc(w.verse[1])}</div>`,F0=`<div class="from">${esc(w.from)}</div><div class="date">${esc(c.en?enDate(c.date):c.date)}</div>`,F=has&&c.style!=='post'?`<div class="sig"><img class="pm" src="stamps/p${c.stamp}.png" alt="" style="--r:${c.rot}deg"><div class="sigt">${F0}</div></div>`:F0,T=`<div class="to">${esc(w.to)}</div>`;
   switch(c.style){
-  case 'paper':return `<div class="card s-paper">${T}${B}${F}${V}</div>`;
-  case 'post':return `<div class="card s-post"><div class="stamp">${heart}<span>${c.en?'With love':'满满心意'}</span></div><div class="head">${esc(w.ttl)}<small>${w.sub}</small></div><div class="inner">${T}${B}${F}${V}</div></div>`;
-  case 'note':return `<div class="card s-note"><div class="paper"><div class="tape"></div>${T}${B}${F}</div></div>`;
-  case 'frame':return `<div class="card s-frame"><div class="fr">${orn.replace('orn','orn a')}${orn.replace('orn','orn b')}${orn.replace('orn','orn c')}${orn.replace('orn','orn d')}<div class="ttl">${esc(w.ttl)}</div><div class="rule"></div>${T.replace('class="to"','class="to" style="text-align:left"')}${B}${F}${V}</div></div>`;
-  case 'hora':return `<div class="card s-hora"><div class="band"><img class="crest" src="${CREST}" alt=""><div><b>${esc(w.ttl)}</b><span>HORA · ${w.sub}</span></div></div><div class="brick"></div><div class="inner">${T}${B}<div class="foot">${F}</div>${V}</div></div>`;
-  case 'wreath':return `<div class="card s-wreath"><div class="wr">${wreath()}<b>${esc(w.ttl)}</b></div>${T.replace('class="to"','class="to" style="width:100%;text-align:left"')}${B}${F}${V}</div>`;
-  default:return `<div class="card s-quote"><div class="qm">“</div>${T}${B}${F}${V}</div>`;}
+  case 'paper':return `<div class="card s-paper">${T}${B}${F}${V}${PM}</div>`;
+  case 'post':return `<div class="card s-post">${has?`<div class="stamp img" style="transform:rotate(${c.rot/3}deg)"><img src="stamps/p${c.stamp}.png" alt=""></div>`:`<div class="stamp">${heart}<span>${c.en?'With love':'满满心意'}</span></div>`}<div class="head">${esc(w.ttl)}<small>${w.sub}</small></div><div class="inner">${T}${B}${F}${V}</div></div>`;
+  case 'note':return `<div class="card s-note"><div class="paper"><div class="tape"></div>${T}${B}${F}${PM}</div></div>`;
+  case 'frame':return `<div class="card s-frame"><div class="fr">${orn.replace('orn','orn a')}${orn.replace('orn','orn b')}${orn.replace('orn','orn c')}${orn.replace('orn','orn d')}<div class="ttl">${esc(w.ttl)}</div><div class="rule"></div>${T.replace('class="to"','class="to" style="text-align:left"')}${B}${F}${V}${PM}</div></div>`;
+  case 'hora':return `<div class="card s-hora"><div class="band"><img class="crest" src="${CREST}" alt=""><div><b>${esc(w.ttl)}</b><span>HORA · ${w.sub}</span></div></div><div class="brick"></div><div class="inner">${T}${B}<div class="foot">${F}</div>${V}</div>${PM}</div>`;
+  case 'wreath':return `<div class="card s-wreath"><div class="wr">${wreath()}<b>${esc(w.ttl)}</b></div>${T.replace('class="to"','class="to" style="width:100%;text-align:left"')}${B}${F}${V}${PM}</div>`;
+  default:return `<div class="card s-quote"><div class="qm">“</div>${T}${B}${F}${V}${PM}</div>`;}
 }
 
 /* ---------- list ---------- */
@@ -252,10 +259,10 @@ function draw(){
   if(!V.length){$('#grid').innerHTML='<p class="empty">暂时没有学生勾选“同意转交”的感恩信。取消上面的勾选可以看到全部。</p>';return}
   $('#grid').innerHTML=V.map(([c,i])=>`<div class="item" data-i="${i}">${cardHTML(c)}
     <div class="meta">${esc(SNAME[c.style])}${c.code?' · 取信码 '+esc(c.code):''} · ${c.ok?'<span class="tag">学生同意转交</span>':'<span class="tag no">学生没有勾选转交</span>'}</div>
-    <div class="acts"><button class="btn ghost sm" data-a="shuffle" type="button">换一种风格</button><button class="btn ghost sm" data-a="words" type="button">换开头和署名</button><select class="fsel" data-a="font" aria-label="字体">${fontOpts(c.font||'auto')}</select><button class="btn sm" data-a="png" type="button">下载图片</button></div></div>`).join('');
+    <div class="acts"><button class="btn ghost sm" data-a="shuffle" type="button">换一种风格</button><button class="btn ghost sm" data-a="words" type="button">换开头和署名</button><select class="fsel" data-a="font" aria-label="字体">${fontOpts(c.font||'auto')}</select><select class="fsel" data-a="stamp" aria-label="邮戳">${stampOpts(c.stamp)}</select><button class="btn sm" data-a="png" type="button">下载图片</button></div></div>`).join('');
 }
-$('#grid').addEventListener('change',e=>{const b=e.target.closest('[data-a=font]');if(!b)return;cards[+b.closest('.item').dataset.i].font=b.value;draw()});
-$('#grid').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.dataset.a==='font')return;const it=b.closest('.item'),c=cards[+it.dataset.i];
+$('#grid').addEventListener('change',e=>{const b=e.target.closest('select[data-a]');if(!b)return;const c=cards[+b.closest('.item').dataset.i];if(b.dataset.a==='font')c.font=b.value;else{c.stamp=+b.value;c.rot=(Math.random()*24-12).toFixed(1)}draw()});
+$('#grid').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT')return;const it=b.closest('.item'),c=cards[+it.dataset.i];
   if(b.dataset.a==='shuffle'){c.style=randStyle(c.style);draw()}
   else if(b.dataset.a==='words'){c.w=null;draw()}
   else{b.disabled=true;b.textContent='生成中…';try{const blob=await toPng(it.querySelector('.card'));save(blob,fname(c,+it.dataset.i))}catch(err){b.textContent='失败，请重试'}b.disabled=false;b.textContent='下载图片'}});
@@ -263,7 +270,8 @@ $('#onlyOk').onchange=draw;
 $('#bw').onchange=()=>document.body.classList.toggle('bw',$('#bw').checked);
 $('#fontAll').innerHTML+=fontOpts('').replace(/ selected/g,'');
 $('#fontAll').onchange=e=>{if(!e.target.value)return;cards.forEach(c=>c.font=e.target.value);e.target.value='';draw()};
-$('#shuffleAll').onclick=()=>{cards.forEach(c=>{c.style=randStyle(c.style);c.w=null});draw()};
+$('#shuffleAll').onclick=()=>{cards.forEach(c=>{c.style=randStyle(c.style);c.w=null;randStamp(c)});draw()};
+$('#noStamp').onclick=()=>{cards.forEach(c=>c.stamp=-1);draw()};
 $('#printAll').onclick=()=>{try{window.print()}catch(e){}};
 
 /* ---------- export ---------- */
