@@ -303,7 +303,7 @@ thanks:[
  {render:()=>`<h2>${L('说一声谢谢','Say thank you')}</h2><p class="lead">${L('感恩会让人心变软。谢谢谁？为了什么事？','Thankfulness softens the heart. Whom do you thank, and for what?')}</p>
   <p class="q">${L('想感谢的人','Who you’re thanking')} <small>${L('（可不填）','(optional)')}</small></p><input type="text" id="who" maxlength="80" placeholder="${L('例如：王老师 / 宿舍的同学 / 神','e.g. Mr Wang / my roommates / God')}">
   <p class="q">${L('我想说','What I want to say')}</p><textarea id="body" maxlength="3000"></textarea><div class="count" id="cnt"></div>
-  <div class="q">${chips('want',[['可以把这句话转告给对方','You may pass this on to them']],true)}</div>
+  <div class="q">${chips('want',[['可以做成匿名感恩卡转交给对方','You may turn this into an anonymous card for them']],true)}<p class="ref" style="margin:6px 0 0">${L('勾选后，老师会把你的话做成一张不署名的感恩卡，转交给对方。','If you tick this, a teacher will make your words into an unsigned thank-you card and pass it on.')}</p></div>
   <p class="verse" style="margin:18px 0 0"><b>“${L('凡事谢恩，因为这是神在基督耶稣里向你们所定的旨意。','Give thanks in all circumstances; for this is the will of God in Christ Jesus for you.')}”</b><br>${L('帖撒罗尼迦前书 5:18 ·《和合本》','1 Thessalonians 5:18 (ESV)')}</p>`,
   btn:()=>L('寄给老师','Send to teachers'),check:d=>d.body&&d.body.length>=2?'':L('写一句话也好。','Even one sentence is good.')}
 ]};
