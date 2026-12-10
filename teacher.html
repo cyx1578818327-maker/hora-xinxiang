@@ -7,7 +7,8 @@
 <title>感恩卡生成 · Hora 心语信箱</title>
 <meta name="claude:search" content="A teacher's tool that turns students' anonymous thank-you letters into printable thank-you cards. Upload the response sheet as CSV; each thanks letter to a named teacher or classmate becomes a card in a random style (letter paper, postcard, sticky note, classical frame, school crest, wreath, minimal) that can be reshuffled, downloaded as PNG or printed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Ma+Shan+Zheng&family=Long+Cang&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Ma+Shan+Zheng&family=Long+Cang&family=Caveat:wght@500;700&family=Zhi+Mang+Xing&family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
 <style>
 /* VOICE: a quiet back office for a gracious task — passing on thanks
    IDEA: a card table: letters come in, cards go out
@@ -85,6 +86,7 @@ header p{margin:0;color:var(--mute);font-size:14px}
     <span class="count" id="count"></span>
     <label><input type="checkbox" id="onlyOk" checked> 只显示学生同意转交的</label>
     <label><input type="checkbox" id="bw"> 黑白预览</label>
+    <select class="fsel" id="fontAll" aria-label="全部字体"><option value="">全部字体…</option></select>
     <button class="btn ghost sm" id="shuffleAll" type="button">全部换风格</button>
     <button class="btn ghost sm" id="printAll" type="button">打印</button>
     <button class="btn sm" id="zipAll" type="button">全部下载</button>
@@ -157,6 +159,9 @@ header p{margin:0;color:var(--mute);font-size:14px}
 .card.en.s-paper .body{font-size:28px}.card.en .paper .body{font-size:30px}.card.en .paper .to{font-size:36px}
 .card.en{font-family:Georgia,"Noto Serif SC",serif}
 .s-quote .to{font:500 18px/1.4 "Noto Sans SC",sans-serif;letter-spacing:.1em;border-left:4px solid #2f7fc1;padding-left:12px}
+.card.ff .to,.card.ff .body,.card.ff .from,.card.ff .ttl,.card.ff .head,.card.ff .wr b,.card.ff .band b{font-family:var(--f)!important;font-weight:400}
+.card.ff .body{line-height:1.8}
+.fsel{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;background:#fff;font-size:14px}
 @media print{
   @page{size:A5 portrait;margin:0}
   body{background:#fff}
@@ -220,11 +225,13 @@ const orn='<svg class="orn" viewBox="0 0 34 34"><path d="M2 32V10Q2 2 10 2h22M8 
 function wreath(){let s='';for(let i=0;i<28;i++){const a=i/28*Math.PI*2,r=106,x=125+Math.cos(a)*r,y=125+Math.sin(a)*r,d=a*180/Math.PI+90+(i%2?30:-30);s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7" ry="15" transform="rotate(${d.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i%2?'#fff':'#14213d'}" stroke="#14213d" stroke-width="1.5"/>`}
   for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.2,x=125+Math.cos(a)*106,y=125+Math.sin(a)*106;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#a3262a" stroke="#14213d" stroke-width="1.2"/>`}
   return `<svg viewBox="0 0 250 250"><circle cx="125" cy="125" r="106" fill="none" stroke="#14213d" stroke-width="1.5"/>${s}</svg>`}
+const FONTS={auto:['跟随风格',''],kai:['楷体','"LXGW WenKai",KaiTi,serif','Georgia,serif'],hand:['毛笔手写','"Ma Shan Zheng",cursive','Caveat,cursive'],xing:['行书','"Long Cang",cursive','Caveat,cursive'],cao:['草书','"Zhi Mang Xing",cursive','Caveat,cursive'],song:['宋体','"Noto Serif SC",serif','Georgia,serif'],hei:['黑体','"Noto Sans SC",sans-serif','system-ui,Arial,sans-serif'],wenya:['文雅','"ZCOOL XiaoWei",serif','Georgia,serif'],keai:['可爱','"ZCOOL KuaiLe",cursive','Caveat,cursive']};
+const fontOpts=v=>Object.entries(FONTS).map(([k,f])=>`<option value="${k}"${k===v?' selected':''}>${f[0]}</option>`).join('');
 const STYLES=['paper','post','note','frame','hora','wreath','quote'];
 const SNAME={paper:'信纸',post:'明信片',note:'便利贴',frame:'古典边框',hora:'Hora 校徽',wreath:'花环',quote:'极简'};
 function randStyle(prev){let s;do{s=pick(STYLES)}while(s===prev);return s}
 function cardHTML(c){
-  if(!c.w)c.w=words(c);const html=cardInner(c);return c.en?html.replace('class="card ','class="card en '):html}
+  if(!c.w)c.w=words(c);let html=cardInner(c);if(c.en)html=html.replace('class="card ','class="card en ');const f=FONTS[c.font||'auto'];if(f&&f[1])html=html.replace('class="card ',`style='--f:${c.en?f[2]:f[1]}' class="card ff `);return html}
 function cardInner(c){const w=c.w;const B=`<div class="body">${esc(c.body)}</div>`,V=`<div class="vs">“${esc(w.verse[0])}” ${esc(w.verse[1])}</div>`,F=`<div class="from">${esc(w.from)}</div><div class="date">${esc(c.en?enDate(c.date):c.date)}</div>`,T=`<div class="to">${esc(w.to)}</div>`;
   switch(c.style){
   case 'paper':return `<div class="card s-paper">${T}${B}${F}${V}</div>`;
@@ -245,14 +252,17 @@ function draw(){
   if(!V.length){$('#grid').innerHTML='<p class="empty">暂时没有学生勾选“同意转交”的感恩信。取消上面的勾选可以看到全部。</p>';return}
   $('#grid').innerHTML=V.map(([c,i])=>`<div class="item" data-i="${i}">${cardHTML(c)}
     <div class="meta">${esc(SNAME[c.style])}${c.code?' · 取信码 '+esc(c.code):''} · ${c.ok?'<span class="tag">学生同意转交</span>':'<span class="tag no">学生没有勾选转交</span>'}</div>
-    <div class="acts"><button class="btn ghost sm" data-a="shuffle" type="button">换一种风格</button><button class="btn ghost sm" data-a="words" type="button">换开头和署名</button><button class="btn sm" data-a="png" type="button">下载图片</button></div></div>`).join('');
+    <div class="acts"><button class="btn ghost sm" data-a="shuffle" type="button">换一种风格</button><button class="btn ghost sm" data-a="words" type="button">换开头和署名</button><select class="fsel" data-a="font" aria-label="字体">${fontOpts(c.font||'auto')}</select><button class="btn sm" data-a="png" type="button">下载图片</button></div></div>`).join('');
 }
-$('#grid').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const it=b.closest('.item'),c=cards[+it.dataset.i];
+$('#grid').addEventListener('change',e=>{const b=e.target.closest('[data-a=font]');if(!b)return;cards[+b.closest('.item').dataset.i].font=b.value;draw()});
+$('#grid').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.dataset.a==='font')return;const it=b.closest('.item'),c=cards[+it.dataset.i];
   if(b.dataset.a==='shuffle'){c.style=randStyle(c.style);draw()}
   else if(b.dataset.a==='words'){c.w=null;draw()}
   else{b.disabled=true;b.textContent='生成中…';try{const blob=await toPng(it.querySelector('.card'));save(blob,fname(c,+it.dataset.i))}catch(err){b.textContent='失败，请重试'}b.disabled=false;b.textContent='下载图片'}});
 $('#onlyOk').onchange=draw;
 $('#bw').onchange=()=>document.body.classList.toggle('bw',$('#bw').checked);
+$('#fontAll').innerHTML+=fontOpts('').replace(/ selected/g,'');
+$('#fontAll').onchange=e=>{if(!e.target.value)return;cards.forEach(c=>c.font=e.target.value);e.target.value='';draw()};
 $('#shuffleAll').onclick=()=>{cards.forEach(c=>{c.style=randStyle(c.style);c.w=null});draw()};
 $('#printAll').onclick=()=>{try{window.print()}catch(e){}};
 
