@@ -36,6 +36,18 @@ button,input,textarea,select{font:inherit;color:inherit}
 .top b{font-family:"Noto Serif SC",serif;font-size:17px}
 .top .sp{flex:1}
 .tlink{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.mine{display:grid;gap:10px;margin:6px 0 22px}
+.mi{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);display:grid;gap:6px}
+.mi.has{border-color:var(--sky)}
+.mi .h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.mi .c{font:700 17px ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.mi .k{font-size:14px;color:var(--mute)}
+.mi .st{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--soft)}
+.mi.has .st{background:var(--sky);color:#fff}
+.mi .sp{flex:1}
+.mi button{background:none;border:0;color:var(--mute);cursor:pointer;font-size:13px;min-height:36px;padding:0 6px}
+.mi .rep{white-space:pre-wrap;background:var(--skysoft);border-radius:10px;padding:10px 12px}
+.dot{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:#a3262a;color:#fff;font-size:12px;line-height:18px;text-align:center;margin-left:6px;padding:0 5px}
 .tlink.t{border-color:var(--brick);color:var(--brick)}
 </style>
 <header class="top">
@@ -190,9 +202,9 @@ ul.tips li{margin:3px 0}
   <h2 id="doneTitle">信已经寄出了</h2>
   <p id="doneMsg"></p>
   <div id="codeWrap">
-    <p style="margin-bottom:0" data-en="This is your <b>pickup code</b>. Copy it into your notebook — this page won’t keep it for you:">这是你的<b>取信码</b>，请抄在本子上（这里不会替你保存）：</p>
+    <p style="margin-bottom:0" data-en="This is your <b>pickup code</b>:">这是你的<b>取信码</b>：</p>
     <div class="code" id="codeOut"></div>
-    <p data-en="In a few days, tap “Read a reply” at the top and enter the code to read the teacher’s reply.">过几天，可以点右上角“查看回信”，输入取信码，读老师写给你的回信。</p>
+    <label class="check" style="max-width:30em;margin:10px auto;text-align:left"><input type="checkbox" id="remember" checked><span data-en="Remember this code on this computer. When a teacher replies, “Read a reply” at the top will show a reminder. <small style='color:var(--mute)'>On a shared computer, untick this and copy the code into your notebook.</small>">在这台电脑上记住取信码。老师回信后，右上角“查看回信”会提醒你。<small style="color:var(--mute)">如果是公用电脑，请取消勾选，把取信码抄在本子上。</small></span></label>
   </div>
   <div class="row"><button class="btn" id="copyCode" type="button" data-en="Copy code">复制取信码</button><button class="btn ghost" id="homeBtn" type="button" data-en="Back to home">回到首页</button></div>
 </main>
@@ -202,7 +214,8 @@ ul.tips li{margin:3px 0}
   <button class="back" data-home type="button" data-en="← Back to the letterbox">← 回到信箱首页</button>
   <div class="step">
     <h2 data-en="Read a teacher’s reply">读老师的回信</h2>
-    <p class="lead" data-en="Enter the pickup code you got when you sent your letter.">输入你寄信时得到的取信码。</p>
+    <div id="myCodes"></div>
+    <p class="lead" data-en="Or enter a pickup code by hand:">或者手动输入取信码：</p>
     <input type="text" id="codeIn" maxlength="9" placeholder="例如 K7P-2QM" data-en-ph="e.g. K7P-2QM" autocomplete="off" style="max-width:280px;font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase">
     <div class="nav" style="justify-content:flex-start"><button class="btn" id="lookBtn" type="button" data-en="Open">打开</button></div>
     <div id="replyOut"></div>
@@ -232,7 +245,7 @@ const views=['home','flow','done','reply'];
 function show(v){views.forEach(x=>$('#'+x).hidden=x!==v);window.scrollTo(0,0)}
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));
 $('#homeBtn').onclick=()=>show('home');
-$('#toReply').onclick=()=>{$('#replyOut').innerHTML='';show('reply')};
+$('#toReply').onclick=()=>{$('#replyOut').innerHTML='';show('reply');renderMine()};
 
 /* ---------- flows ---------- */
 /* ---------- language ---------- */
@@ -378,6 +391,7 @@ async function send(){
     $('#doneTitle').textContent=L('信已经寄出了','Your letter has been sent');
   }else{$('#doneTitle').textContent=L('预览：这封信没有真的寄出','Preview: this letter was not really sent');}
   $('#codeOut').textContent=code;
+  if(live()){$('#remember').checked=true;addMine({code,kind:cur,d:Date.now()})}
   $('#codeWrap').hidden=!CFG.replies;
   $('#doneMsg').textContent=(live()?'':L('（信箱还没有连接 Google 表单。）','(The letterbox is not connected to the Google Form yet.) '))+(cur==='peer'?L('谢谢你为同学的益处着想。老师会谨慎、温柔地处理这件事。从现在起，把它交给老师和神，不要再向别人传说。','Thank you for caring about your classmate’s good. The teachers will handle this carefully and gently. From now on, leave it with them and with God, and don’t pass it on to others.'):cur==='thanks'?L('你的感谢会被读到。愿你常常这样看见恩典。','Your thanks will be read. May you keep seeing grace like this.'):cur==='idea'?L('谢谢你为学校着想，老师会认真考虑。','Thank you for thinking of our school. The teachers will consider it seriously.'):L('你的话已经被安放好了。老师会读，也会为你祷告。','Your words are in safe hands. A teacher will read them and pray for you.'));
   show('done');
@@ -407,6 +421,38 @@ $('#lookBtn').onclick=async()=>{
     else out.innerHTML='<div class="note sky">'+L('老师还没有回信。老师可能还在读、在祷告，过几天再来看看吧。','No reply yet. A teacher may still be reading and praying — check again in a few days.')+'</div>';
   }catch(e){out.innerHTML='<p class="err">'+L('暂时打不开，请稍后再试。','Can’t open right now. Please try again later.')+'</p>'}
 };
+
+/* ---------- saved pickup codes (this device only) ---------- */
+const KEY='hora-codes';
+function getMine(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function setMine(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(-30)))}catch(e){}}
+function addMine(it){const a=getMine().filter(x=>x.code!==it.code);a.push(it);setMine(a)}
+$('#remember').onchange=e=>{const code=$('#codeOut').textContent;if(e.target.checked)addMine({code,kind:cur,d:Date.now()});else setMine(getMine().filter(x=>x.code!==code));checkBadge()};
+let REPLIES=null;
+async function loadReplies(force){if(REPLIES&&!force)return REPLIES;const t=await (await fetch(CFG.replies,{cache:'no-store'})).text();
+  REPLIES={};csv(t).slice(1).forEach(r=>{if((r[1]||'').trim())REPLIES[norm(r[0])]={text:r[1],d:r[2]||''}});return REPLIES}
+function fmtD(ms){const d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()}
+async function checkBadge(){const a=getMine(),b=$('#toReply');b.querySelector('.dot')?.remove();if(!a.length||!CFG.replies)return;
+  try{const R=await loadReplies(true);const n=a.filter(x=>R[norm(x.code)]&&!x.seen).length;if(n){const d=document.createElement('span');d.className='dot';d.textContent=n;b.append(d)}}catch(e){}}
+async function renderMine(){const box=$('#myCodes'),a=getMine().slice().reverse();box.innerHTML='';if(!a.length)return;
+  const h=document.createElement('p');h.className='q';h.textContent=L('我在这台电脑上寄出的信','Letters I sent from this computer');box.append(h);
+  const list=document.createElement('div');list.className='mine';box.append(list);
+  let R={};try{R=await loadReplies(true)}catch(e){}
+  a.forEach(x=>{const k=norm(x.code),r=R[k],it=document.createElement('div');it.className='mi'+(r?' has':'');
+    const hd=document.createElement('div');hd.className='h';
+    const c=document.createElement('span');c.className='c';c.textContent=x.code;
+    const kd=document.createElement('span');kd.className='k';kd.textContent=(lang==='en'?KEN[x.kind]:KIND[x.kind]||'')+' · '+fmtD(x.d);
+    const st=document.createElement('span');st.className='st';st.textContent=r?(x.seen?L('已回信','Replied'):L('有新回信','New reply')):L('等待回信','Waiting');
+    const sp=document.createElement('span');sp.className='sp';
+    const del=document.createElement('button');del.type='button';del.textContent=L('从这台电脑删除','Remove from this computer');
+    del.onclick=()=>{setMine(getMine().filter(y=>y.code!==x.code));renderMine();checkBadge()};
+    hd.append(c,kd,st,sp,del);it.append(hd);
+    if(r){const p=document.createElement('div');p.className='rep';p.textContent=r.text+(r.d?'\n— '+r.d:'');it.append(p);
+      if(!x.seen){setMine(getMine().map(y=>y.code===x.code?{...y,seen:true}:y))}}
+    list.append(it)});
+  checkBadge();
+}
+checkBadge();
 }
 </script>
 </body>
