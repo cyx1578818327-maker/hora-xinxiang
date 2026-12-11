@@ -204,7 +204,7 @@ ul.tips li{margin:3px 0}
   <div id="codeWrap">
     <p style="margin-bottom:0" data-en="This is your <b>pickup code</b>:">这是你的<b>取信码</b>：</p>
     <div class="code" id="codeOut"></div>
-    <label class="check" style="max-width:30em;margin:10px auto;text-align:left"><input type="checkbox" id="remember" checked><span data-en="Remember this code on this computer. When a teacher replies, “Read a reply” at the top will show a reminder. <small style='color:var(--mute)'>On a shared computer, untick this and copy the code into your notebook.</small>">在这台电脑上记住取信码。老师回信后，右上角“查看回信”会提醒你。<small style="color:var(--mute)">如果是公用电脑，请取消勾选，把取信码抄在本子上。</small></span></label>
+    <label class="check" style="max-width:30em;margin:10px auto;text-align:left"><input type="checkbox" id="remember"><span data-en="Remember this code on this computer. When a teacher replies, “Read a reply” at the top will show a reminder. <small style='color:var(--mute)'>Only tick this on your own computer. Otherwise, copy the code into your notebook.</small>">在这台电脑上记住取信码。老师回信后，右上角“查看回信”会提醒你。<small style="color:var(--mute)">只在你自己的电脑上勾选。如果是公用电脑或别人的电脑，请不要勾选，把取信码抄在本子上。</small></span></label>
   </div>
   <div class="row"><button class="btn" id="copyCode" type="button" data-en="Copy code">复制取信码</button><button class="btn ghost" id="homeBtn" type="button" data-en="Back to home">回到首页</button></div>
 </main>
@@ -391,7 +391,7 @@ async function send(){
     $('#doneTitle').textContent=L('信已经寄出了','Your letter has been sent');
   }else{$('#doneTitle').textContent=L('预览：这封信没有真的寄出','Preview: this letter was not really sent');}
   $('#codeOut').textContent=code;
-  if(live()){$('#remember').checked=true;addMine({code,kind:cur,d:Date.now()})}
+  $('#remember').checked=false;
   $('#codeWrap').hidden=!CFG.replies;
   $('#doneMsg').textContent=(live()?'':L('（信箱还没有连接 Google 表单。）','(The letterbox is not connected to the Google Form yet.) '))+(cur==='peer'?L('谢谢你为同学的益处着想。老师会谨慎、温柔地处理这件事。从现在起，把它交给老师和神，不要再向别人传说。','Thank you for caring about your classmate’s good. The teachers will handle this carefully and gently. From now on, leave it with them and with God, and don’t pass it on to others.'):cur==='thanks'?L('你的感谢会被读到。愿你常常这样看见恩典。','Your thanks will be read. May you keep seeing grace like this.'):cur==='idea'?L('谢谢你为学校着想，老师会认真考虑。','Thank you for thinking of our school. The teachers will consider it seriously.'):L('你的话已经被安放好了。老师会读，也会为你祷告。','Your words are in safe hands. A teacher will read them and pray for you.'));
   show('done');
