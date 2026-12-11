@@ -89,6 +89,7 @@ header p{margin:0;color:var(--mute);font-size:14px}
     <select class="fsel" id="fontAll" aria-label="全部字体"><option value="">全部字体…</option></select>
     <button class="btn ghost sm" id="shuffleAll" type="button">全部换风格</button>
     <button class="btn ghost sm" id="noStamp" type="button">全部去掉邮戳</button>
+    <button class="btn ghost sm" id="noSign" type="button">全部不要署名</button>
     <button class="btn ghost sm" id="printAll" type="button">打印</button>
     <button class="btn sm" id="zipAll" type="button">全部下载</button>
   </div>
@@ -248,7 +249,7 @@ const SNAME={sta:'插画信纸',paper:'信纸',post:'明信片',note:'便利贴'
 function randStyle(prev){let s;do{s=pick(WEIGHTED)}while(s===prev&&s!=='sta');return s}
 function cardHTML(c){
   if(!c.w)c.w=words(c);let html=cardInner(c);if(c.en)html=html.replace('class="card ','class="card en ');const f=FONTS[c.font||'auto'];if(f&&f[1])html=html.replace('class="card ',`style='--f:${c.en?f[2]:f[1]}' class="card ff `);return html}
-function cardInner(c){const w=c.w;if(c.stamp===undefined)randStamp(c);const has=c.stamp>=0,PM='';const B=`<div class="body">${esc(c.body)}</div>`,V=`<div class="vs">“${esc(w.verse[0])}” ${esc(w.verse[1])}</div>`,F0=`<div class="from">${esc(w.from)}</div><div class="date">${esc(c.en?enDate(c.date):c.date)}</div>`,F=has&&c.style!=='post'?`<div class="sig"><img class="pm" src="stamps/p${c.stamp}.png" alt="" style="--r:${c.rot}deg"><div class="sigt">${F0}</div></div>`:F0,T=`<div class="to">${esc(w.to)}</div>`;
+function cardInner(c){const w=c.w;if(c.stamp===undefined)randStamp(c);const has=c.stamp>=0,PM='';const B=`<div class="body">${esc(c.body)}</div>`,V=`<div class="vs">“${esc(w.verse[0])}” ${esc(w.verse[1])}</div>`,F0=`${c.noSign?'':`<div class="from">${esc(w.from)}</div>`}<div class="date">${esc(c.en?enDate(c.date):c.date)}</div>`,F=has&&c.style!=='post'?`<div class="sig"><img class="pm" src="stamps/p${c.stamp}.png" alt="" style="--r:${c.rot}deg"><div class="sigt">${F0}</div></div>`:F0,T=`<div class="to">${esc(w.to)}</div>`;
   switch(c.style){
   case 'sta':{if(c.bg===undefined||c.bg<0)c.bg=Math.floor(Math.random()*PAPERS.length);return `<div class="card s-sta b${c.bg}" style="background-image:url(paper/b${c.bg}.jpg)">${T}${B}${F}${V}</div>`}
   case 'paper':return `<div class="card s-paper">${T}${B}${F}${V}${PM}</div>`;
@@ -269,18 +270,20 @@ function draw(){
   if(!V.length){$('#grid').innerHTML='<p class="empty">暂时没有学生勾选“同意转交”的感恩信。取消上面的勾选可以看到全部。</p>';return}
   $('#grid').innerHTML=V.map(([c,i])=>`<div class="item" data-i="${i}">${cardHTML(c)}
     <div class="meta">${esc(SNAME[c.style])}${c.code?' · 取信码 '+esc(c.code):''} · ${c.ok?'<span class="tag">学生同意转交</span>':'<span class="tag no">学生没有勾选转交</span>'}</div>
-    <div class="acts"><button class="btn ghost sm" data-a="shuffle" type="button">换一种风格</button><button class="btn ghost sm" data-a="words" type="button">换开头和署名</button><select class="fsel" data-a="style" aria-label="风格">${STYLES.map(k=>`<option value="${k}"${k===c.style?' selected':''}>风格：${SNAME[k]}</option>`).join('')}</select>${c.style==='sta'?`<select class="fsel" data-a="bg" aria-label="信纸">${PAPERS.map((n,j)=>`<option value="${j}"${j===c.bg?' selected':''}>信纸：${n}</option>`).join('')}</select>`:''}<select class="fsel" data-a="font" aria-label="字体">${fontOpts(c.font||'auto')}</select><select class="fsel" data-a="stamp" aria-label="邮戳">${stampOpts(c.stamp)}</select><button class="btn sm" data-a="png" type="button">下载图片</button></div></div>`).join('');
+    <div class="acts"><button class="btn ghost sm" data-a="shuffle" type="button">换一种风格</button><button class="btn ghost sm" data-a="words" type="button">换开头和署名</button><button class="btn ghost sm" data-a="sign" type="button">${c.noSign?'加上署名':'不要署名'}</button><select class="fsel" data-a="style" aria-label="风格">${STYLES.map(k=>`<option value="${k}"${k===c.style?' selected':''}>风格：${SNAME[k]}</option>`).join('')}</select>${c.style==='sta'?`<select class="fsel" data-a="bg" aria-label="信纸">${PAPERS.map((n,j)=>`<option value="${j}"${j===c.bg?' selected':''}>信纸：${n}</option>`).join('')}</select>`:''}<select class="fsel" data-a="font" aria-label="字体">${fontOpts(c.font||'auto')}</select><select class="fsel" data-a="stamp" aria-label="邮戳">${stampOpts(c.stamp)}</select><button class="btn sm" data-a="png" type="button">下载图片</button></div></div>`).join('');
 }
 $('#grid').addEventListener('change',e=>{const b=e.target.closest('select[data-a]');if(!b)return;const c=cards[+b.closest('.item').dataset.i];if(b.dataset.a==='font')c.font=b.value;else if(b.dataset.a==='style')c.style=b.value;else if(b.dataset.a==='bg')c.bg=+b.value;else{c.stamp=+b.value;c.rot=(Math.random()*24-12).toFixed(1)}draw()});
 $('#grid').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT')return;const it=b.closest('.item'),c=cards[+it.dataset.i];
   if(b.dataset.a==='shuffle'){c.style=randStyle(c.style);if(c.style==='sta')c.bg=Math.floor(Math.random()*PAPERS.length);draw()}
   else if(b.dataset.a==='words'){c.w=null;draw()}
+  else if(b.dataset.a==='sign'){c.noSign=!c.noSign;draw()}
   else{b.disabled=true;b.textContent='生成中…';try{const blob=await toPng(it.querySelector('.card'));save(blob,fname(c,+it.dataset.i))}catch(err){b.textContent='失败，请重试'}b.disabled=false;b.textContent='下载图片'}});
 $('#onlyOk').onchange=draw;
 $('#bw').onchange=()=>document.body.classList.toggle('bw',$('#bw').checked);
 $('#fontAll').innerHTML+=fontOpts('').replace(/ selected/g,'');
 $('#fontAll').onchange=e=>{if(!e.target.value)return;cards.forEach(c=>c.font=e.target.value);e.target.value='';draw()};
 $('#shuffleAll').onclick=()=>{cards.forEach(c=>{c.style=randStyle(c.style);c.bg=-1;c.w=null;randStamp(c)});draw()};
+$('#noSign').onclick=()=>{const all=cards.length&&cards.every(c=>c.noSign);cards.forEach(c=>c.noSign=!all);$('#noSign').textContent=all?'全部不要署名':'全部加上署名';draw()};
 $('#noStamp').onclick=()=>{cards.forEach(c=>c.stamp=-1);draw()};
 $('#printAll').onclick=()=>{try{window.print()}catch(e){}};
 
